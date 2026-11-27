@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ajans paneli — Roskov Media Ajans</title>
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<p class="demo">Demo veri · Bu paneldeki yayıncılar, rakamlar ve prim kuralları örnektir. Değişiklikler kaydedilmez.</p>
+<div class="shell">
+<aside class="side">
+<a href="index.html" aria-label="Roskov web sitesi"><img src="assets/img/roskov-wordmark.jpg" alt="Roskov Media Ajans" width="150" height="59"></a>
+<p class="sm mut" style="margin:0 8px 12px">Ajans paneli · Yönetici</p>
+<nav id="nav" aria-label="Panel menüsü"></nav>
+<a class="sm" href="index.html" style="margin:14px 12px 0;padding:12px 0">Web sitesine dön</a>
+<a class="sm" href="yayinci.html" style="margin:0 12px;padding:12px 0">Yayıncı ekranını gör</a>
+</aside>
+<main class="main">
+<header class="row">
+<h1 id="baslik" style="font-size:26px"></h1>
+<label class="sm mut">Dönem <select class="in" style="width:auto;margin-left:6px"><option>Kasım 2026 (1–27)</option><option>Ekim 2026</option><option>Eylül 2026</option></select></label>
+</header>
+<div id="view" style="display:flex;flex-direction:column;gap:18px"></div>
+</main>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

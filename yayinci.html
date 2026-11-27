@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yayıncı paneli — Roskov Media Ajans</title>
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<p class="demo">Demo veri · Bu ekrandaki yayıncı, rakamlar ve prim kuralları örnektir. Değişiklikler kaydedilmez.</p>
+<header style="background:#000;border-bottom:1px solid var(--line)">
+<div class="wrap" style="max-width:1080px;padding-top:16px">
+<div class="row">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+<a href="index.html" aria-label="Roskov web sitesi"><img src="assets/img/roskov-wordmark.jpg" alt="Roskov Media Ajans" width="130" height="51"></a>
+<div><h1 id="selam" style="font-size:24px"></h1><p id="alt" class="sm mut"></p></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<span id="seviye" class="pill of"></span>
+<label class="sm mut">Demo yayıncı <select id="kim" class="in" style="width:auto;margin-left:6px"></select></label>
+</div>
+</div>
+<nav id="tabs" class="tabs" aria-label="Panel sekmeleri"></nav>
+</div>
+</header>
+<main class="wrap" style="max-width:1080px;padding-top:20px;padding-bottom:20px">
+<div id="view" style="display:flex;flex-direction:column;gap:16px"></div>
+<p class="sm" style="display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px"><a href="index.html" style="padding:12px 0">Web sitesine dön</a><a href="admin.html" style="padding:12px 0">Ajans panelini gör</a></p>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/yayinci.js"></script>
+</body>
+</html>
