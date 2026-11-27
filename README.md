@@ -30,7 +30,9 @@ Yayınlamak için GitHub Pages (Settings › Pages › Branch: `main`, klasör: 
 ## Klasörler
 
 ```
-assets/css/style.css   ortak stil (siyah zemin, gümüş/beyaz)
+assets/css/style.css   ortak stil (siyah zemin, gümüş/beyaz, canlı yayın kırmızısı)
+assets/js/fx.js        arka plan ışıltıları
+assets/js/site.js      tanıtım sitesi: temsili yayın ekranı, sayaçlar, seviye merdiveni
 assets/js/data.js      demo veri ve hesaplamalar
 assets/js/admin.js     admin paneli
 assets/js/yayinci.js   yayıncı ekranı

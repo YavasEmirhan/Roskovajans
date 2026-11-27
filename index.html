@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body id="ust">
@@ -16,12 +16,12 @@
 
 <header class="site-head">
 <div class="wrap">
-<a href="#ust" aria-label="Roskov Media Ajans ana sayfa"><img src="assets/img/roskov-wordmark.jpg" alt="Roskov Media Ajans" width="140" height="55"></a>
+<a href="#ust" aria-label="Roskov Media Ajans ana sayfa"><img src="assets/img/roskov-wordmark.jpg" alt="Roskov Media Ajans" width="140" height="55" style="mix-blend-mode:screen"></a>
 <nav class="site-nav" aria-label="Ana menü">
 <a href="#neler">Ne sağlıyoruz</a>
+<a href="#seviye">Seviyeler</a>
 <a href="#nasil">Nasıl katılırım</a>
 <a href="#guven">Güvence</a>
-<a href="#sss">Sık sorulanlar</a>
 <a class="btn" href="yayinci.html">Yayıncı girişi</a>
 <a class="btn btn-p" href="#basvuru">Başvur</a>
 </nav>
@@ -30,85 +30,128 @@
 
 <main>
 <section class="hero">
+<div class="streak" aria-hidden="true"></div>
 <div class="wrap">
-<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:22px">
-<p class="sm" style="font-weight:600;letter-spacing:.02em;color:var(--mut)">TikTok LIVE yayıncı ajansı</p>
-<h1>Yayınını aç. Sayılarını gör. Gerisinde biz varız.</h1>
-<p class="mut" style="font-size:18px;max-width:520px">Elmasını, yayın saatini ve hedefine ne kadar kaldığını kendi ekranından takip et. Ban itirazında, eğitimde ve büyümede yanında bir ekip olsun.</p>
+<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:22px;align-items:flex-start">
+<span class="live">TİKTOK LIVE AJANSI</span>
+<h1>Yayın senin.<br>Sahne arkası <em>bizde.</em></h1>
+<p class="mut" style="font-size:18px;max-width:520px">Sen yayını aç, izleyicinle ilgilen. Elmasını, saatini ve primini biz takip edelim; ban itirazında, hedefte ve büyümede arkanda bir ekip dursun.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
-<a class="btn btn-p" href="#basvuru">Yayıncı olarak başvur</a>
-<a class="btn" href="yayinci.html">Örnek yayıncı ekranını gör</a>
+<a class="btn btn-p" href="#basvuru" style="min-height:52px;padding:0 26px;font-size:15px">Yayıncı olarak başvur</a>
+<a class="btn" href="yayinci.html" style="min-height:52px;padding:0 22px;font-size:15px">Örnek paneli gör</a>
 </div>
 <p class="sm mut">Katılım ücretsizdir. Hiçbir aşamada senden para istenmez.</p>
 </div>
-<div style="flex:1 1 340px;max-width:480px;margin:0 auto">
-<img src="assets/img/roskov-logo.jpg" alt="Roskov Media Ajans logosu" width="800" height="800" style="width:100%;height:auto;border-radius:20px;border:1px solid var(--line)">
+
+<div class="phone-zone">
+<div class="phone" role="img" aria-label="Temsili canlı yayın ekranı: izleyici yorumları, hediyeler ve izleyici sayısı">
+<div class="screen" id="screen" aria-hidden="true">
+<div class="stage"><div class="beam"></div><div class="beam b2"></div></div>
+<div class="core"><svg viewBox="0 0 24 24"><path d="M12 1c.8 6.2 4.8 10.2 11 11-6.2.8-10.2 4.8-11 11-.8-6.2-4.800-10.200-11-11 6.200-.8 10.200-4.800 11-11z" fill="#fff"/></svg></div>
+<div class="eq"><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-.35s"></i></div>
+<div class="s-top"><span class="av"></span><span><b>roskov.yayinci</b><small>Temsili yayın</small></span><span class="live">CANLI</span><span class="vw" id="vw">1.284</span></div>
+<div class="chat" id="chat"></div>
+</div>
+</div>
+<div class="chip-f c1" aria-hidden="true"><small>Bu ay elmas</small><b data-count="412000">412.000</b></div>
+<div class="chip-f c2" aria-hidden="true"><small>Tahmini prim</small><b data-count="9000" data-suf=" ₺">9.000 ₺</b></div>
 </div>
 </div>
 </section>
 
+<div class="ticker" aria-hidden="true"><div>
+<span>ELMAS TAKİBİ</span><span>YAYIN SAATİ</span><span>GEÇERLİ GÜN</span><span>SEVİYE VE PRİM</span><span>BAN İTİRAZI</span><span>BİREBİR MENAJER</span><span>ETKİLEŞİMLİ OYUNLAR</span>
+<span>ELMAS TAKİBİ</span><span>YAYIN SAATİ</span><span>GEÇERLİ GÜN</span><span>SEVİYE VE PRİM</span><span>BAN İTİRAZI</span><span>BİREBİR MENAJER</span><span>ETKİLEŞİMLİ OYUNLAR</span>
+</div></div>
+
 <section class="blk" id="neler"><div class="wrap">
-<h2>Ajans sana ne sağlar?</h2>
-<p class="mut" style="max-width:640px;margin-bottom:28px">Canlı yayın açmak için ajans şart değil. Biz, yayını işe çevirmek isteyenlerin yükünü hafifletiyoruz.</p>
-<div class="grid g-3">
-<div class="card"><h3 class="h" style="margin-bottom:8px">Kendi panelin</h3><p class="mut">Elmas, yayın saati, geçerli gün, seviye ve prim tahminin tek ekranda. Ay sonunu beklemeden nerede olduğunu bilirsin.</p></div>
-<div class="card"><h3 class="h" style="margin-bottom:8px">Ban ve kısıtlama desteği</h3><p class="mut">Haksız olduğunu düşündüğün bir kısıtlamada itiraz sürecini panelden başlatır, durumunu oradan takip edersin.</p></div>
-<div class="card"><h3 class="h" style="margin-bottom:8px">Birebir menajer</h3><p class="mut">Yayın saatlerin, içerik fikirlerin ve hedeflerin için sana atanmış bir menajerle çalışırsın.</p></div>
-<div class="card"><h3 class="h" style="margin-bottom:8px">Hedef ve prim sistemi</h3><p class="mut">Seviye kuralları açık yazılıdır. Hangi hedefe ulaşınca ne kazanacağını baştan bilirsin.</p></div>
-<div class="card"><h3 class="h" style="margin-bottom:8px">Eğitim ve duyurular</h3><p class="mut">TikTok kural değişiklikleri, etkinlikler ve yayın ipuçları panelindeki duyurular bölümüne düşer.</p></div>
-<div class="card"><h3 class="h" style="margin-bottom:8px">Etkileşimli oyunlar · yakında</h3><p class="mut">İzleyicinin yorum ve hediyeyle katıldığı, Roskov yayıncılarına özel oyunlar hazırlanıyor.</p></div>
+<p class="eyebrow rv">Ne sağlıyoruz</p>
+<h2 class="rv" style="max-width:760px">Yayını işe çeviren her şey, tek çatı altında.</h2>
+<p class="mut rv" style="max-width:620px;margin-bottom:32px">Canlı yayın açmak için ajans şart değil. Biz, bu işi ciddiye alanların yükünü hafifletiyoruz.</p>
+<div class="bento">
+<div class="card big rv">
+<h3 style="font-size:24px">Kendi panelin</h3>
+<p class="mut" style="max-width:480px">Elmas, yayın saati, geçerli gün, seviye ve prim tahminin tek ekranda. Ay sonunu beklemeden nerede olduğunu bilirsin.</p>
+<div class="mini" aria-hidden="true">
+<div class="mini-kpi"><div><span class="sm mut">Elmas</span><b data-count="412000">412.000</b></div><div><span class="sm mut">Saat</span><b data-count="58">58</b></div><div><span class="sm mut">Geçerli gün</span><b data-count="21">21</b></div></div>
+<div class="mini-bars"><i style="height:35%"></i><i style="height:52%;animation-delay:.05s"></i><i style="height:44%;animation-delay:.1s"></i><i style="height:68%;animation-delay:.15s"></i><i style="height:58%;animation-delay:.2s"></i><i style="height:76%;animation-delay:.25s"></i><i style="height:64%;animation-delay:.3s"></i><i style="height:88%;animation-delay:.35s"></i><i style="height:72%;animation-delay:.4s"></i><i class="hot" style="height:100%;animation-delay:.45s"></i></div>
 </div>
+<a class="btn" href="yayinci.html" style="align-self:flex-start">Örnek paneli aç</a>
+</div>
+<div class="card rv"><h3 class="h" style="margin:0">Ban ve kısıtlama desteği</h3><p class="mut">İtirazını panelden başlat, durumunu oradan izle.</p>
+<div class="flow" aria-hidden="true"><span class="done">Talep açıldı</span><span class="done">Ajans itirazı iletti</span><span class="now">TikTok inceliyor</span><span>Sonuç</span></div></div>
+<div class="card rv"><h3 class="h" style="margin:0">Birebir menajer</h3><p class="mut">Saatlerin, içeriğin ve hedeflerin için sana atanmış bir kişi.</p>
+<div class="bub" aria-hidden="true"><span class="a">Akşam 21.00 denesek mi?</span><span class="b">Dün 21.00'de izleyici ikiye katlandı</span></div></div>
+<div class="card rv"><h3 class="h" style="margin:0">Açık prim sistemi</h3><p class="mut">Beş seviye, her birinin primi baştan belli. Sürpriz yok.</p><a class="btn" href="#seviye" style="margin-top:auto;align-self:flex-start">Seviyeleri gör</a></div>
+<div class="card rv"><h3 class="h" style="margin:0">Eğitim ve duyurular</h3><p class="mut">Kural değişiklikleri, etkinlikler ve yayın ipuçları doğrudan paneline düşer.</p></div>
+<div class="card rv" style="border-color:var(--ac)"><span class="live" style="align-self:flex-start">YAKINDA</span><h3 class="h" style="margin:0">Etkileşimli oyunlar</h3><p class="mut">İzleyicinin yorum ve hediyeyle katıldığı, Roskov yayıncılarına özel oyunlar.</p></div>
+</div>
+</div></section>
+
+<section class="blk" id="seviye"><div class="wrap">
+<p class="eyebrow rv">Seviyeler</p>
+<h2 class="rv">Ne kadar yayın, o kadar yukarı.</h2>
+<p class="mut rv" style="max-width:620px">Ay sonunda ulaştığın elmas seviyesi primini belirler. Şart: en az 15 geçerli gün ve 40 saat yayın. Bir seviyeye dokun, ayrıntısını gör.</p>
+<div class="ladder rv" id="ladder"></div>
+<div class="lad-info" id="lad-info" role="status"></div>
 </div></section>
 
 <section class="blk" id="nasil"><div class="wrap">
-<h2 style="margin-bottom:28px">Nasıl katılırım?</h2>
-<ol class="grid g-3" style="list-style:none;margin:0;padding:0">
-<li class="card"><p class="disp" style="font-size:30px">1</p><h3 class="h" style="margin:6px 0 8px">Formu doldur</h3><p class="mut">TikTok kullanıcı adını ve iletişim bilgini bırak. Başvurun ekibe düşer.</p></li>
-<li class="card"><p class="disp" style="font-size:30px">2</p><h3 class="h" style="margin:6px 0 8px">Daveti TikTok'tan kabul et</h3><p class="mut">Gerçek davet TikTok uygulamasının içinden gelir: Ayarlar ve gizlilik › İçerik üretici araçları › LIVE Merkezi › Ajans Merkezi.</p></li>
-<li class="card"><p class="disp" style="font-size:30px">3</p><h3 class="h" style="margin:6px 0 8px">Paneline gir</h3><p class="mut">Sana özel giriş bağlantın gelir. İlk yayınından itibaren sayıların ekranına düşmeye başlar.</p></li>
+<p class="eyebrow rv">Nasıl katılırım</p>
+<h2 class="rv" style="margin-bottom:32px">Üç adımda Roskov yayıncısı.</h2>
+<ol class="steps">
+<li class="rv"><p class="num" aria-hidden="true">01</p><h3 class="h" style="margin-bottom:8px">Formu doldur</h3><p class="mut">TikTok kullanıcı adını ve iletişim bilgini bırak. Başvurun ekibe düşer, 2 iş günü içinde dönüş yapılır.</p></li>
+<li class="rv"><p class="num" aria-hidden="true">02</p><h3 class="h" style="margin-bottom:8px">Daveti TikTok'tan kabul et</h3><p class="mut">Gerçek davet uygulamanın içinden gelir: Ayarlar ve gizlilik › İçerik üretici araçları › LIVE Merkezi › Ajans Merkezi.</p></li>
+<li class="rv"><p class="num" aria-hidden="true">03</p><h3 class="h" style="margin-bottom:8px">Paneline gir, yayını aç</h3><p class="mut">Sana özel giriş bağlantın gelir. İlk yayınından itibaren sayıların ekranına düşmeye başlar.</p></li>
 </ol>
 </div></section>
 
-<section class="blk" id="guven"><div class="wrap">
-<div class="card" style="display:flex;flex-wrap:wrap;gap:32px;padding:36px">
-<div style="flex:1 1 300px"><h2 style="font-size:30px">Açık konuşalım</h2><p class="mut">Ajans işinde en çok şikâyet edilen konularda nerede durduğumuzu yazıyoruz.</p></div>
-<ul style="flex:2 1 420px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:18px">
-<li><strong>Para istemiyoruz.</strong> <span class="mut">Katılım, panel ve destek ücretsizdir. Kazancın TikTok'tan doğrudan sana ödenir, bizden geçmez.</span></li>
-<li><strong>Sayılarını saklamıyoruz.</strong> <span class="mut">Bizim gördüğümüz elmas, saat ve gün verisini sen de kendi ekranında görürsün.</span></li>
-<li><strong>Ayrılmak mümkün.</strong> <span class="mut">Ayrılma talebini panelinden açarsın; talebin 30 gün içinde sonuçlandırılır.</span></li>
-<li><strong>Davet TikTok'un içinden gelir.</strong> <span class="mut">Roskov daveti yalnızca TikTok uygulamasındaki Ajans Merkezi'nde görünür. Şifre ya da doğrulama kodu istemeyiz.</span></li>
-</ul>
+<section class="blk" id="guven"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px 56px">
+<div style="flex:1 1 300px">
+<p class="eyebrow rv">Güvence</p>
+<h2 class="rv">Açık konuşalım.</h2>
+<p class="mut rv">Ajans işinde en çok şikâyet edilen dört konuda nerede durduğumuzu yazıyoruz.</p>
 </div>
+<ul class="truth" style="flex:2 1 460px">
+<li class="rv"><div><strong>Para istemiyoruz.</strong><span class="mut">Katılım, panel ve destek ücretsizdir. Kazancın TikTok'tan doğrudan sana ödenir, bizden geçmez.</span></div></li>
+<li class="rv"><div><strong>Sayılarını saklamıyoruz.</strong><span class="mut">Bizim gördüğümüz elmas, saat ve gün verisini sen de kendi ekranında görürsün.</span></div></li>
+<li class="rv"><div><strong>Ayrılmak mümkün.</strong><span class="mut">Ayrılma talebini panelinden açarsın; talebin 30 gün içinde sonuçlandırılır.</span></div></li>
+<li class="rv"><div><strong>Davet TikTok'un içinden gelir.</strong><span class="mut">Roskov daveti yalnızca uygulamadaki Ajans Merkezi'nde görünür. Şifre ya da doğrulama kodu istemeyiz.</span></div></li>
+</ul>
 </div></section>
 
 <section class="blk" id="sss"><div class="wrap" style="max-width:820px">
-<h2 style="margin-bottom:16px">Sık sorulanlar</h2>
+<p class="eyebrow rv">Sık sorulanlar</p>
+<h2 class="rv" style="margin-bottom:16px">Aklındaki sorular.</h2>
 <details><summary>Ajans kazancımdan pay alıyor mu?</summary><p>Hayır. Hediyelerden gelen kazancın TikTok tarafından doğrudan sana ödenir. Ajans gelirini TikTok'un performans programlarından elde eder.</p></details>
 <details><summary>Başvuru şartları neler?</summary><p>18 yaşını doldurmuş olmak, en az 1.000 takipçi ve haftada en az 4 gün yayın açabilecek olmak.</p></details>
 <details><summary>Ayda ne kadar yayın yapmam bekleniyor?</summary><p>Prim alabilmek için ayda en az 15 geçerli gün ve 40 saat yayın gerekir. Geçerli gün, en az 30 dakika yayın yaptığın gündür.</p></details>
-<details><summary>Prim nasıl hesaplanıyor?</summary><p>Ay sonunda ulaştığın elmas seviyesine göre. Beş seviye vardır ve her birinin primi panelindeki Hedefler bölümünde açık yazılıdır.</p></details>
+<details><summary>Prim ne zaman ödeniyor?</summary><p>Ay sonunda seviyen kesinleşir; primler takip eden ayın ilk haftasında ödenir.</p></details>
 <details><summary>Size DM'den biri yazdı, gerçek mi?</summary><p>Gerçek bir ajans daveti TikTok uygulamasındaki Ajans Merkezi'nden gelir. Şifre, doğrulama kodu ya da para isteyen kimse bizden değildir.</p></details>
 </div></section>
 
-<section class="blk" id="basvuru"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px">
+<section class="blk" id="basvuru"><div class="wrap">
+<div class="cta rv">
 <div style="flex:1 1 300px">
-<h2>Başvuru formu</h2>
-<p class="mut" style="margin-bottom:16px">Başvurun ajans panelindeki Başvurular ekranına düşer; ekip sana 2 iş günü içinde dönüş yapar.</p>
+<p class="eyebrow">Başvuru</p>
+<h2>Sıradaki yayın Roskov'la olsun.</h2>
+<p class="mut" style="margin:12px 0 20px">Formu doldur, ekip sana 2 iş günü içinde dönüş yapsın.</p>
 <p>WhatsApp: 0 (500) 000 00 00</p>
 <p>E-posta: iletisim@roskov.example</p>
 </div>
-<form id="basvuru-form" class="card" style="flex:1 1 420px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+<form id="basvuru-form" style="flex:1 1 420px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
 <label class="f">Ad soyad<input class="in" type="text" name="ad" autocomplete="name" required></label>
 <label class="f">TikTok kullanıcı adı<input class="in" type="text" name="tiktok" placeholder="@kullaniciadi" required></label>
 <label class="f">Telefon<input class="in" type="tel" name="tel" autocomplete="tel" required></label>
 <label class="f">Takipçi sayısı<select class="in" name="takipci"><option>1.000'den az</option><option>1.000 – 10.000</option><option>10.000 – 50.000</option><option>50.000 üzeri</option></select></label>
 <label class="f" style="grid-column:1/-1">Ne tür yayın yapıyorsun?<textarea class="in" name="not" rows="3"></textarea></label>
-<label style="grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px" class="mut"><input type="checkbox" required style="width:22px;height:22px;flex:none"><span>18 yaşından büyüğüm ve KVKK aydınlatma metnini okudum.</span></label>
+<label style="grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px" class="mut"><input type="checkbox" required style="width:22px;height:22px;flex:none;accent-color:#FF3D6E"><span>18 yaşından büyüğüm ve KVKK aydınlatma metnini okudum.</span></label>
 <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-<button class="btn btn-p" type="submit">Başvuruyu gönder</button>
+<button class="btn btn-p" type="submit" style="min-height:52px;padding:0 26px;font-size:15px">Başvuruyu gönder</button>
 <p id="basvuru-ok" role="status" hidden style="font-weight:600;color:var(--ok-t)">Demo: form çalışıyor, başvuru henüz bir yere kaydedilmiyor.</p>
 </div>
 </form>
+</div>
 </div></section>
 </main>
 
@@ -118,11 +161,7 @@
 <span style="display:flex;flex-wrap:wrap;gap:20px"><a href="yayinci.html" style="padding:12px 0">Yayıncı girişi</a><a href="admin.html" style="padding:12px 0">Ajans girişi</a><a href="#basvuru" style="padding:12px 0">Başvur</a></span>
 </div>
 </footer>
-<script>
-document.getElementById('basvuru-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  document.getElementById('basvuru-ok').hidden = false;
-});
-</script>
+<script src="assets/js/fx.js"></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>
