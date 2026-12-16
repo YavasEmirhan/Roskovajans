@@ -31,6 +31,22 @@
   }
   setTimeout(adim, 500);
 
+  /* Video bitince: aynı karede kodla çizilen amblem devralır, süzülür; el hafifçe salınır */
+  var kare = d.getElementById('kare'), bos = d.getElementById('el-bos'), kodHazir = false, videoBitti = false, devralindi = false;
+  function devral() {
+    if (devralindi || !kodHazir || !videoBitti) return;
+    devralindi = true;
+    try { window.RoskovAmblem(d.getElementById('amb'), { mod: 'suzul', halka: false }); }
+    catch (e) { return; } // WebGL yoksa video son karesinde kalır
+    bos.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { kare.classList.add('canli'); }); });
+  }
+  video.addEventListener('ended', function () { videoBitti = true; devral(); });
+  var kod = d.createElement('script');
+  kod.src = 'assets/js/amblem3d.js';
+  kod.onload = function () { kodHazir = true; devral(); };
+  d.head.appendChild(kod);
+
   var p = video.play();
   if (p && p.catch) p.catch(elYedek);
 })();

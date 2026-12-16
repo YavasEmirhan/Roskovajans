@@ -40,12 +40,14 @@
       <h1 id="mesaj">Senin arkanda Roskov var.</h1>
     </div>
     <div class="stage" aria-hidden="true">
-      <div class="frame">
+      <div class="frame" id="kare">
+        <picture><source srcset="assets/img/hero-el-720.webp" media="(max-width: 700px)"><img id="el-bos" src="assets/img/hero-el.webp" alt="" width="1920" height="1088" hidden></picture>
         <video id="el" muted playsinline preload="auto" width="1920" height="1088">
           <source src="assets/video/hero-720.mp4" type="video/mp4" media="(max-width: 700px)">
           <source src="assets/video/hero-1080.mp4" type="video/mp4">
         </video>
         <picture><source srcset="assets/img/hero-son-720.webp" media="(max-width: 700px)"><img id="el-yedek" src="assets/img/hero-son.webp" alt="" width="1920" height="1088" hidden></picture>
+        <div class="amb"><canvas id="amb"></canvas></div>
       </div>
     </div>
   </div>
