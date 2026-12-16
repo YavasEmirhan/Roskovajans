@@ -4,26 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roskov Media Ajans | TikTok LIVE yayıncı ajansı</title>
-<meta name="description" content="Roskov Media Ajans, TikTok LIVE yayıncılarına elmasını, yayın saatini ve primini tek ekranda gösteren bir panel ve birebir menajer desteği sunar. Başvuru ücretsizdir.">
+<meta name="description" content="Roskov Media Ajans, TikTok LIVE yayıncılarına birebir menajer, büyüme koçluğu, etkinlik ve PK eşleşmeleri ile şeffaf bir kazanç paneli sunar. Katılım ücretsizdir.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Roskov Media Ajans | TikTok LIVE yayıncı ajansı">
-<meta property="og:description" content="Yayını sen aç, hesabını biz tutalım. Elmasın, yayın saatin ve primin tek ekranda.">
+<meta property="og:description" content="Yalnız yayın açma. Menajer, koçluk, etkinlik erişimi ve şeffaf kazanç paneli.">
 <meta property="og:image" content="assets/img/roskov-logo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preload" href="assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<script>
+(function(d){var h=d.documentElement,g=false;h.classList.add('js');
+try{g=sessionStorage.getItem('rk-giris')==='1'}catch(e){}
+if(!g&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('kapi');})(document);
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Roskov Media Ajans","description":"TikTok LIVE yayıncı ajansı","logo":"assets/img/roskov-logo.png"}
 </script>
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
-<p class="demo">Demo sürüm: sayfadaki kişiler, sayılar ve koşullar örnektir.</p>
+
+<div class="gate" id="kapi" role="dialog" aria-modal="true" aria-labelledby="kapi-baslik">
+  <picture><source srcset="assets/img/roskov-logo.webp" type="image/webp"><img src="assets/img/roskov-logo.png" alt="Roskov Media Ajans" width="1150" height="530"></picture>
+  <p id="kapi-baslik">Bu sayfa sesle açılır.</p>
+  <button class="btn btn-main" id="kapi-sesli" type="button">Giriş</button>
+  <button class="link" id="kapi-sessiz" type="button">Sessiz gir</button>
+</div>
+
+<p class="demo">Demo sürüm: sayfadaki sayılar, koşullar ve iletişim bilgileri örnektir.</p>
 
 <header class="top">
   <div class="wrap">
@@ -31,10 +44,10 @@
       <picture><source srcset="assets/img/roskov-logo-sm.webp" type="image/webp"><img src="assets/img/roskov-logo-sm.png" alt="Roskov Media Ajans" width="113" height="52"></picture>
     </a>
     <nav aria-label="Ana menü">
-      <a href="#panel">Panel</a>
-      <a href="#prim">Prim hesabı</a>
-      <a href="#surec">Süreç</a>
-      <a href="#sorular">Sorular</a>
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="#dogrular">Doğrular, yanlışlar</a>
+      <a href="#seviyeler">Seviyeler</a>
+      <button class="ses" id="ses" type="button" aria-pressed="false"><i></i>Ses</button>
       <a class="btn btn-s" href="yayinci.html">Yayıncı girişi</a>
     </nav>
   </div>
@@ -42,74 +55,90 @@
 
 <main id="icerik">
 <div class="hero" id="ust">
-  <svg class="arcs" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-    <g fill="none" stroke="url(#arc)" stroke-width="1">
-      <ellipse cx="720" cy="270" rx="560" ry="150" transform="rotate(-14 720 270)"/>
-      <ellipse cx="720" cy="270" rx="760" ry="230" transform="rotate(-14 720 270)"/>
-      <ellipse cx="720" cy="270" rx="980" ry="320" transform="rotate(-14 720 270)"/>
-    </g>
-  </svg>
   <div class="wrap">
-    <div class="mark">
-      <picture><source srcset="assets/img/roskov-logo.webp" type="image/webp"><img src="assets/img/roskov-logo.png" alt="Roskov Media Ajans" width="1150" height="530" fetchpriority="high"></picture>
+    <div class="hero-text">
+      <p class="log" id="log">
+        <span data-yaz>Gece yarısı. Şehir uyumuyor.</span>
+        <span data-yaz>Binlerce ekranda biri yayında.</span>
+        <span data-yaz>Çoğunun arkasında kimse yok.</span>
+      </p>
+      <h1 data-yaz data-hiz="62">Senin arkanda Roskov var.</h1>
+      <p class="lead sonra">Roskov, TikTok LIVE yayıncılarının ajansı. Birebir menajer, büyüme koçluğu, etkinlik ve PK eşleşmeleri, kuruşu kuruşuna görünen bir kazanç paneli.</p>
+      <div class="acts sonra">
+        <a class="btn btn-main" href="#basvuru">Hemen başvur</a>
+        <a class="btn" href="#nasil">Nasıl çalışır?</a>
+      </div>
+      <p class="note sonra">Katılım ücretsiz. Hesabın ve şifren sende kalır.</p>
     </div>
-    <h1><span>Yayını sen aç.</span> <span>Hesabını biz tutalım.</span></h1>
-    <p class="lead">Roskov, TikTok LIVE yayıncılarının ajansı. Elmasını, yayın saatini ve ay sonunda alacağın primi tek ekranda görürsün; sorun çıktığında menajerin arar.</p>
-    <div class="acts">
-      <a class="btn btn-main" href="#basvuru">Roskov'a başvur</a>
-      <a class="btn" href="yayinci.html">Örnek paneli aç</a>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="frame" id="kare">
+      <video id="el" muted playsinline preload="auto" width="1920" height="1088">
+        <source src="assets/video/el-720.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="assets/video/el-1080.mp4" type="video/mp4">
+      </video>
+      <picture><source srcset="assets/img/el-acik-720.webp" media="(max-width: 700px)"><img class="el-yedek" id="el-yedek" src="assets/img/el-acik.webp" alt="" width="1920" height="1088" hidden></picture>
+      <img class="amb-yedek" id="amb-yedek" src="assets/img/amblem.webp" alt="" width="491" height="468" hidden>
+      <canvas id="amb"></canvas>
     </div>
-    <p class="note">Başvuru ücretsiz. İki iş günü içinde dönüş yapıyoruz.</p>
   </div>
 </div>
 
-<section id="panel">
+<section id="nasil">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Ay sonunu beklemeden ne kazandığını bil.</h2>
-      <p class="lead">Her yayıncının kendi paneli var. Aşağıdaki ekran, örnek yayıncı Deniz K.'nın Kasım ayı.</p>
+      <h2>Başvurudan ilk yayına üç adım.</h2>
+      <p class="lead">Senden ücret almıyoruz, şifreni istemiyoruz. Süreç TikTok'un kendi ajans daveti üzerinden yürür.</p>
     </div>
-    <div class="shot">
-      <div class="panel" role="img" aria-label="Örnek yayıncı paneli: bu ayki elmas, yayın saati, geçerli gün, hedef ilerlemesi ve yayın takvimi">
-        <div class="panel-top">
-          <img src="assets/img/roskov-logo-sm.png" alt="" width="92" height="42" loading="lazy">
-          <span class="steel" id="p-kim">Deniz K., Kasım 2026</span>
-        </div>
-        <div class="kpis">
-          <div class="kpi elmas"><i class="pin">1</i><span>Elmas</span><b id="p-elmas">412.000</b></div>
-          <div class="kpi"><i class="pin">2</i><span>Yayın saati</span><b id="p-saat">—</b></div>
-          <div class="kpi"><span>Geçerli gün</span><b id="p-gun">—</b></div>
-        </div>
-        <div class="block"><i class="pin">3</i>
-          <span class="steel">Bu ayki prim</span>
-          <b id="p-prim" style="display:block;font:800 26px/1.2 Syne,sans-serif;color:#fff">—</b>
-          <div class="track"><i id="p-bar" style="width:0"></i></div>
-          <span class="steel" id="p-hedef">—</span>
-        </div>
-        <div class="block"><i class="pin">4</i>
-          <span class="steel">Yayın takvimi</span>
-          <div class="cal" id="p-cal"></div>
-        </div>
-      </div>
-      <ol class="notes">
-        <li><i class="pin">1</i><div><h3>Elmasın günü gününe</h3><p>Hangi yayından ne kadar elmas geldiğini gün gün görürsün. Tahmini dolar karşılığı yanında yazar.</p></div></li>
-        <li><i class="pin">2</i><div><h3>Saat ve geçerli gün sayacı</h3><p>TikTok, 30 dakikayı geçen yayın gününü geçerli sayar. Prim şartına kaç gün kaldığını saymana gerek kalmaz.</p></div></li>
-        <li><i class="pin">3</i><div><h3>Primin kuruşu kuruşuna</h3><p>Seviyen, şartların ve ay sonunda alacağın tutar açık yazar. Sürpriz kesinti olmaz.</p></div></li>
-        <li><i class="pin">4</i><div><h3>Yayın takvimin</h3><p>Hangi gün açtın, hangi gün kaçırdın, bir bakışta görürsün. Menajerin de aynı ekrana bakar.</p></div></li>
-      </ol>
-    </div>
+    <ol class="steps">
+      <li><h3>Formu doldur</h3><p>Kullanıcı adın, yayın türün ve telefonun yeterli. Bir dakikadan kısa sürer.</p></li>
+      <li><h3>Menajerin arasın</h3><p>Hesabına birlikte bakarız, hedefini ve yayın düzenini konuşuruz. Uygun değilsek nedenini söyleriz.</p></li>
+      <li><h3>Daveti onayla, panelin açılsın</h3><p>TikTok uygulamasından ajans davetini kabul edersin. Aynı gün panel giriş bilgilerin gelir.</p></li>
+    </ol>
   </div>
 </section>
 
-<section id="prim">
+<section id="dogrular">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Kendi primini kendin hesapla.</h2>
-      <p class="lead">Çubukları oynat, hangi seviyede ne alacağını gör. Prim, TikTok'tan gelen elmas gelirinin üstüne ajansın verdiği ek ödemedir.</p>
+      <h2>Ajanslar hakkında doğrular ve yanlışlar.</h2>
+      <p class="lead">Yayıncıların bize en çok sorduğu altı şey, kısa ve net.</p>
     </div>
+    <ul class="dy">
+      <li><q>Ajansa katılmak ücretlidir.</q><b>Yanlış</b><p>Katılım, panel ve menajer desteği için senden para alınmaz. Para isteyen ajanstan uzak dur.</p></li>
+      <li><q>Ajans hesabıma girer, şifremi ister.</q><b>Yanlış</b><p>Şifreni kimseye verme. Ajans yalnızca TikTok'un ajanslara açtığı yönetim ekranındaki yayın verilerini görür.</p></li>
+      <li><q>Elmas gelirim önce ajansa gider.</q><b>Yanlış</b><p>TikTok ödemeni doğrudan senin hesabına yapar. Ajans bu paraya dokunmaz.</p></li>
+      <li><q>Ajans parasını TikTok'tan kazanır.</q><b class="d">Doğru</b><p>TikTok, ajansa yayıncılarının performansına göre ayrı bir ödeme yapar. Bu yüzden senin büyümen bizim de işimize gelir.</p></li>
+      <li><q>Prim almak için şart var.</q><b class="d">Doğru</b><p>Ayda en az <span class="num">15</span> geçerli yayın günü ve <span class="num">40</span> saat. TikTok, <span class="num">30</span> dakikayı geçen yayın gününü geçerli sayar.</p></li>
+      <li><q>Bir kere girince çıkamam.</q><b>Yanlış</b><p>Ayrılma talebini panelden açarsın, süreci menajerin yürütür.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="seviyeler">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Hangi seviyede ne alırsın.</h2>
+      <p class="lead">İlk yayınını açandan her gün yayın yapana kadar herkesin bir basamağı var. Prim, TikTok'tan gelen elmas gelirinin üstüne ajansın verdiği ek ödemedir.</p>
+    </div>
+    <div class="tablo" tabindex="0" role="region" aria-label="Seviye tablosu, yana kaydırılabilir">
+      <table>
+        <caption>Yayıncı seviyeleri, aylık elmas eşiği, prim ve destek</caption>
+        <thead><tr><th scope="col">Seviye</th><th scope="col">Kimin için</th><th scope="col" class="r">Aylık elmas</th><th scope="col" class="r">Aylık prim</th><th scope="col">Ajansın eşliği</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">L1</th><td>Yeni başlayan</td><td class="r elmas">0</td><td class="r">Yok</td><td>Hesap kurulumu, ilk yayın planı, haftalık görüşme</td></tr>
+          <tr><th scope="row">L2</th><td>Düzen kuran</td><td class="r elmas">50.000</td><td class="r">1.500 ₺</td><td>Yayın saati planı, yayın sonrası geri bildirim</td></tr>
+          <tr><th scope="row">L3</th><td>Düzenli yayıncı</td><td class="r elmas">150.000</td><td class="r">4.000 ₺</td><td>PK eşleşmeleri, etkinlik davetleri</td></tr>
+          <tr><th scope="row">L4</th><td>Büyüyen</td><td class="r elmas">300.000</td><td class="r">9.000 ₺</td><td>Birebir büyüme koçluğu, kampanyalarda öncelik</td></tr>
+          <tr><th scope="row">L5</th><td>Profesyonel</td><td class="r elmas">600.000</td><td class="r">20.000 ₺</td><td>Özel menajer, turnuva ve özel etkinlikler</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sart">Prim şartı her seviyede aynı: ayda en az <span class="num">15</span> geçerli yayın günü ve <span class="num">40</span> saat.</p>
+
     <div class="calc">
       <form id="calc" aria-label="Prim hesaplayıcı">
+        <h3>Kendi primini hesapla</h3>
         <label for="c-elmas"><span>Aylık elmas <output id="o-elmas" for="c-elmas">200.000</output></span>
           <input type="range" id="c-elmas" name="elmas" min="0" max="800000" step="10000" value="200000"></label>
         <label for="c-gun"><span>Geçerli yayın günü <output id="o-gun" for="c-gun">18</output></span>
@@ -128,69 +157,35 @@
   </div>
 </section>
 
-<section id="surec">
-  <div class="wrap">
-    <div class="sec-head"><h2>Başvurudan ilk yayına üç adım.</h2></div>
-    <ol class="steps">
-      <li><h3>Formu doldur</h3><p>Adın, TikTok kullanıcı adın ve telefonun yeterli. Bir dakikadan kısa sürer.</p></li>
-      <li><h3>Menajerin arasın</h3><p>Hesabına birlikte bakarız, hedefini ve yayın düzenini konuşuruz. Uygun değilsek nedenini söyleriz.</p></li>
-      <li><h3>Davet gelsin, panelin açılsın</h3><p>TikTok uygulamasından ajans davetini onaylarsın. Aynı gün panel giriş bilgilerin gelir.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section id="guvence">
-  <div class="wrap">
-    <div class="sec-head"><h2>Söz verdiğimiz dört şey.</h2></div>
-    <div class="vows">
-      <div><h3>Senden para istemeyiz.</h3><p>Katılım, panel ve menajer desteği ücretsiz. Ajans gelirini TikTok'tan alır, yayıncıdan değil.</p></div>
-      <div><h3>Elmas gelirin sana kalır.</h3><p>TikTok ödemeni doğrudan kendi hesabına yapar. Ajans bu paraya dokunmaz.</p></div>
-      <div><h3>Kurallar baştan yazılıdır.</h3><p>Prim şartları, seviye eşikleri ve ödeme tarihi panelde herkese açık durur.</p></div>
-      <div><h3>İstediğinde ayrılırsın.</h3><p>Ayrılma talebini panelden açarsın, süreci menajerin yürütür.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="sorular">
-  <div class="wrap">
-    <div class="sec-head"><h2>Yayıncıların en çok sorduğu sorular.</h2></div>
-    <div class="faq">
-      <details><summary>Ajansa katılmak için kaç takipçi gerekiyor?</summary><p>TikTok'ta canlı yayın açabilmen için en az 1.000 takipçin olması gerekiyor. Bunun üstünde bir sınırımız yok; düzenli yayın yapman bizim için takipçi sayısından önemli.</p></details>
-      <details><summary>Ajans kazancımdan pay alıyor mu?</summary><p>Hayır. Elmas gelirin TikTok tarafından doğrudan sana ödenir. Ajans, yayıncılarının performansına göre TikTok'tan ayrı bir ödeme alır.</p></details>
-      <details><summary>Prim nedir, ne zaman ödenir?</summary><p>Prim, ay içinde seviye eşiğini ve yayın şartını tutturan yayıncıya ajansın verdiği ek ödemedir. Bir ayın primi sonraki ayın ilk haftasında ödenir.</p></details>
-      <details><summary>Paneldeki veriler nereden geliyor?</summary><p>TikTok'un ajanslara verdiği resmî yönetim ekranından. Şifreni istemeyiz, hesabına giriş yapmayız.</p></details>
-      <details><summary>Başka bir ajanstaysam geçebilir miyim?</summary><p>Önce mevcut ajansından ayrılman gerekir. TikTok'un bekleme süresi dolduğunda davetimizi kabul edebilirsin; süreci birlikte takip ederiz.</p></details>
-    </div>
-  </div>
-</section>
-
 <section id="basvuru">
   <div class="wrap">
     <div class="apply">
       <div>
         <h2>Roskov'a başvur.</h2>
-        <p class="lead" style="margin-top:16px">Üç bilgi yeterli. İki iş günü içinde menajerin seni arar.</p>
-        <div class="contact steel">
-          <span>WhatsApp: <span id="i-wa">0 (500) 000 00 00</span></span>
-          <span>E-posta: <span id="i-mail">iletisim@roskov.example</span></span>
-        </div>
+        <p class="lead" style="margin-top:16px">Beş kısa bilgi. İki iş günü içinde menajerin seni arar.</p>
+        <p class="steel" style="margin-top:24px">Form doldurmak istemiyorsan WhatsApp'tan yaz: <span class="num" id="i-wa" style="color:#fff">0 (500) 000 00 00</span></p>
       </div>
       <div>
         <form id="basvuru-form" novalidate>
           <label class="field" for="f-ad">Adın soyadın
             <input id="f-ad" name="ad" type="text" autocomplete="name" required aria-describedby="e-ad">
             <span class="err" id="e-ad" hidden>Adını yazar mısın?</span></label>
-          <label class="field" for="f-k">TikTok kullanıcı adın
+          <label class="field yari" for="f-k">TikTok kullanıcı adın
             <input id="f-k" name="kullanici" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@kullaniciadi…" required aria-describedby="e-k">
-            <span class="err" id="e-k" hidden>Kullanıcı adını yazar mısın? Örnek: @kullaniciadi</span></label>
-          <label class="field" for="f-tel">Telefon numaran
+            <span class="err" id="e-k" hidden>Örnek: @kullaniciadi</span></label>
+          <label class="field yari" for="f-tel">Telefon numaran
             <input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx…" required aria-describedby="e-tel">
-            <span class="err" id="e-tel" hidden>Seni arayabilmemiz için 10 ya da 11 haneli numaranı yaz.</span></label>
-          <label class="field" for="f-t">Takipçi sayın <small>İsteğe bağlı</small>
-            <select id="f-t" name="takipci" autocomplete="off">
-              <option value="">Seçmek istemiyorum</option>
-              <option>1.000 altı</option><option>1.000 – 10.000</option><option>10.000 – 50.000</option><option>50.000 üstü</option>
-            </select></label>
+            <span class="err" id="e-tel" hidden>10 ya da 11 haneli numaranı yaz.</span></label>
+          <label class="field yari" for="f-kat">Yayın türün
+            <select id="f-kat" name="kategori" required aria-describedby="e-kat">
+              <option value="">Seç</option><option>Sohbet</option><option>Oyun</option><option>Müzik</option><option>PK</option><option>Diğer</option>
+            </select>
+            <span class="err" id="e-kat" hidden>Bir yayın türü seç.</span></label>
+          <label class="field yari" for="f-mus">Haftada kaç gün yayın?
+            <select id="f-mus" name="musaitlik" required aria-describedby="e-mus">
+              <option value="">Seç</option><option>1–2 gün</option><option>3–4 gün</option><option>5 gün ve üstü</option>
+            </select>
+            <span class="err" id="e-mus" hidden>Bir seçenek işaretle.</span></label>
           <label class="check" for="f-izin"><input id="f-izin" name="izin" type="checkbox" required aria-describedby="e-izin">
             <span>Başvurum için benimle iletişime geçilmesini kabul ediyorum. <span class="err" id="e-izin" hidden>Devam etmek için işaretlemen gerekiyor.</span></span></label>
           <button class="btn btn-main" type="submit">Başvurumu gönder</button>
@@ -201,6 +196,19 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="kunye">
+  <div class="wrap">
+    <div class="sec-head"><h2>Künye.</h2></div>
+    <dl class="kunye">
+      <div><dt>Ajans</dt><dd>Roskov Media Ajans</dd></div>
+      <div><dt>TikTok ajans kodu</dt><dd class="eksik">[Eksik: resmi ajans kodu]</dd></div>
+      <div><dt>WhatsApp</dt><dd id="i-wa2">0 (500) 000 00 00</dd></div>
+      <div><dt>E-posta</dt><dd id="i-mail">iletisim@roskov.example</dd></div>
+    </dl>
+    <p class="yasal">Başvuru formundaki bilgiler yalnızca seninle iletişime geçmek için kullanılır. <span class="eksik">[Eksik: KVKK aydınlatma metni ve veri sorumlusu bilgisi]</span></p>
   </div>
 </section>
 </main>
