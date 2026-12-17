@@ -19,7 +19,34 @@
   kaynaklar[kaynaklar.length - 1].addEventListener('error', elYedek);
   video.addEventListener('error', elYedek);
 
+  /* İkinci bölümdeki bloklar görünür oldukça gelir */
+  var bloklar = [].slice.call(d.querySelectorAll('.blok'));
+  if ('IntersectionObserver' in window && !azHareket) {
+    var gozcu = new IntersectionObserver(function (g) {
+      g.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('gel'); gozcu.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    bloklar.forEach(function (b) { gozcu.observe(b); });
+  } else bloklar.forEach(function (b) { b.classList.add('gel'); });
+
   if (azHareket) { goster(metin.length); elYedek(); return; }
+
+  /* Kaydırma geçişi: amblemin yıldız boşluğuna yaklaş, siyaha gir */
+  var pin = d.getElementById('pin'), kareEl = d.getElementById('kare'), perde = d.getElementById('perde'), bekleyen = false, sonP = -1;
+  function sinir(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function gecis() {
+    bekleyen = false;
+    var r = pin.getBoundingClientRect(), yol = r.height - (window.innerHeight - 69);
+    var p = sinir((69 - r.top) / yol);
+    if (p === sonP) return;
+    sonP = p;
+    kareEl.style.transform = p ? 'scale(' + Math.exp(p * 3.7).toFixed(3) + ')' : '';
+    h.style.opacity = sinir(1 - p * 3.2);
+    h.style.transform = p ? 'translateX(' + (-p * 60).toFixed(1) + 'px)' : '';
+    perde.style.opacity = sinir((p - 0.62) / 0.26);
+  }
+  window.addEventListener('scroll', function () { if (!bekleyen) { bekleyen = true; requestAnimationFrame(gecis); } }, { passive: true });
+  window.addEventListener('resize', gecis);
+  gecis();
 
   goster(0);
   gor.classList.add('imlec');
