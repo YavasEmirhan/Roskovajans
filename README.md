@@ -25,8 +25,15 @@ Yayınlamak için GitHub Pages (Settings › Pages › Branch: `main`, klasör: 
 
 1. Giriş ve yetki: ajans sahibi, menajer, yayıncı rolleri; yayıncı yalnızca kendi verisini görmeli.
 2. Veri: TikTok LIVE Backstage dışa aktarma dosyasının panele yüklenmesi (dosya biçimi ajanstan alınacak örnekle kesinleşir).
-3. KVKK aydınlatma metni ve açık rıza.
+3. KVKK aydınlatma metni (`kvkk.html` şu an yer tutucu) ve gerekiyorsa açık rıza.
 4. Oyunlar bölümü (sonraki aşama).
+
+## Yayından önce doldurulacaklar
+
+- [ ] WhatsApp, Instagram ve TikTok hesapları (`assets/js/ayar.js`)
+- [ ] KVKK aydınlatma metni (`kvkk.html`)
+- [ ] Yayıncı figürünün görseli ve videosu (`index.html`, ikinci bölüm)
+- [ ] Ajans onayı: "katılım ücretsiz", "aynı gün panel bilgisi" ve prim açıklaması
 
 ## Klasörler
 
