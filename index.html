@@ -30,7 +30,10 @@
     <a href="index.html" aria-label="Roskov Media Ajans, ana sayfa">
       <picture><source srcset="assets/img/roskov-logo-sm.webp" type="image/webp"><img src="assets/img/roskov-logo-sm.png" alt="Roskov Media Ajans" width="113" height="52"></picture>
     </a>
-    <a class="btn" href="yayinci.html">Yayıncı girişi</a>
+    <nav class="ust" aria-label="Ana menü">
+      <a class="giris" href="yayinci.html">Yayıncı girişi</a>
+      <a class="btn" href="#basvuru">Başvur</a>
+    </nav>
   </div>
 </header>
 
@@ -66,16 +69,45 @@
         <div class="blok">
           <h2>Yayın senin işin. Gerisi bizim.</h2>
           <p class="lead">Roskov, TikTok LIVE yayıncılarının ajansı. Sana bir menajer, bir yayın planı ve kazancını kuruşu kuruşuna gösteren bir panel veriyoruz. Katılım ücretsiz; hesabın ve şifren sende kalır.</p>
-          <a class="btn btn-main" href="#iletisim">Hemen başvur</a>
+          <a class="btn btn-main" href="#basvuru">Hemen başvur</a>
         </div>
 
         <div class="blok" id="nasil">
           <h2>Başvurudan ilk yayına üç adım.</h2>
           <ol class="steps">
-            <li><h3>Bize yaz</h3><p>Kullanıcı adın, yayın türün ve telefonun yeterli. Bir dakikadan kısa sürer.</p></li>
+            <li><h3>Bize yaz</h3><p>Kullanıcı adını yaz, yayın türünü seç. Mesajın WhatsApp'ta hazır açılır, sen gönderirsin.</p></li>
             <li><h3>Menajerin arasın</h3><p>Hesabına birlikte bakarız, hedefini ve yayın düzenini konuşuruz. Uygun değilsek nedenini söyleriz.</p></li>
             <li><h3>Daveti onayla, panelin açılsın</h3><p>TikTok uygulamasından ajans davetini kabul edersin. Aynı gün panel giriş bilgilerin gelir.</p></li>
           </ol>
+        </div>
+
+        <div class="blok" id="basvuru">
+          <h2>Başvurun bir mesaj uzağında.</h2>
+          <form id="basvuru-form" class="form" novalidate>
+            <div class="alan">
+              <label for="kadi">TikTok kullanıcı adın</label>
+              <div class="girdi"><span aria-hidden="true">@</span><input id="kadi" name="kadi" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" required aria-describedby="kadi-hata"></div>
+              <p class="hata" id="kadi-hata" role="alert"></p>
+            </div>
+            <fieldset class="alan" id="turler" aria-describedby="tur-hata">
+              <legend>Ne yayını yapıyorsun?</legend>
+              <div class="turler">
+                <label><input type="radio" name="tur" value="Sohbet"><span>Sohbet</span></label>
+                <label><input type="radio" name="tur" value="Oyun"><span>Oyun</span></label>
+                <label><input type="radio" name="tur" value="Müzik"><span>Müzik</span></label>
+                <label><input type="radio" name="tur" value="Eğlence"><span>Eğlence</span></label>
+                <label><input type="radio" name="tur" value="Yeni başlıyorum"><span>Yeni başlıyorum</span></label>
+              </div>
+              <p class="hata" id="tur-hata" role="alert"></p>
+            </fieldset>
+            <div class="onizleme">
+              <p class="steel">Bize gidecek mesaj</p>
+              <p class="balon">Merhaba, Roskov'a başvurmak istiyorum. TikTok kullanıcı adım: <b id="on-ad">…</b> Yayın türüm: <b id="on-tur">…</b></p>
+            </div>
+            <button class="btn btn-main" type="submit">Mesajı WhatsApp'ta aç</button>
+            <p class="durum" id="durum" role="status"></p>
+            <p class="steel kucuk">Bu site yazdıklarını kaydetmez. Mesaj, sen WhatsApp'ta gönderene kadar bize ulaşmaz.</p>
+          </form>
         </div>
 
         <div class="blok" id="sorular">
@@ -94,16 +126,29 @@
 </main>
 
 <footer class="foot" id="iletisim">
-  <div class="wrap">
+  <div class="son">
+    <div class="wrap">
+      <h2 class="krom"><span>Sıra</span> <span>sende.</span></h2>
+    </div>
+    <div class="avuc">
+      <picture><source srcset="assets/img/hero-el-720.webp" media="(max-width: 700px)"><img src="assets/img/hero-el.webp" alt="" width="1920" height="1088" loading="lazy"></picture>
+      <a class="btn btn-main" href="#basvuru">Hemen başvur</a>
+    </div>
+  </div>
+  <div class="wrap alt">
     <nav aria-label="Alt menü">
+      <a href="#nasil">Nasıl katılırım?</a>
+      <a href="#sorular">Sık sorulanlar</a>
       <a href="yayinci.html">Yayıncı girişi</a>
       <a href="admin.html">Ajans girişi</a>
     </nav>
-    <p class="steel">Başvuru için: <span class="eksik">[Eksik: WhatsApp numarası ya da başvuru formu]</span></p>
+    <div class="sosyal"><span id="sosyal"></span><span class="eksik" id="sosyal-eksik">[Eksik: WhatsApp, Instagram ve TikTok hesapları]</span></div>
     <p class="steel">© 2026 Roskov Media Ajans. TikTok, ByteDance Ltd.'nin tescilli markasıdır; bu site TikTok ile bağlantılı değildir.</p>
   </div>
 </footer>
 
+<script src="assets/js/ayar.js"></script>
+<script src="assets/js/basvuru.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

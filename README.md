@@ -17,7 +17,8 @@ Yayınlamak için GitHub Pages (Settings › Pages › Branch: `main`, klasör: 
 
 - Tüm yayıncılar, rakamlar, talepler ve başvurular `assets/js/data.js` içindeki **örnek veridir**.
 - Sitedeki telefon, e-posta, başvuru şartları, ayrılma süresi ve prim kuralları da **örnektir**; ajansın gerçek bilgileriyle değiştirilecek.
-- Giriş (şifre) yok; formlar ve butonlar çalışır ama hiçbir şey kaydedilmez, sayfa yenilenince sıfırlanır.
+- Ana sayfadaki başvuru formu, `assets/js/ayar.js` içine WhatsApp numarası yazılınca çalışır.
+- Giriş (şifre) yok; panellerdeki formlar ve butonlar çalışır ama hiçbir şey kaydedilmez, sayfa yenilenince sıfırlanır.
 - Yaklaşık dolar kazancı 1 elmas ≈ 0,005 $ varsayımıyla hesaplanır.
 
 ## Gerçek sisteme geçerken
@@ -32,7 +33,9 @@ Yayınlamak için GitHub Pages (Settings › Pages › Branch: `main`, klasör: 
 ```
 assets/css/style.css   ortak stil (siyah zemin, gümüş/beyaz, canlı yayın kırmızısı)
 assets/js/fx.js        arka plan ışıltıları
-assets/js/site.js      tanıtım sitesi: temsili yayın ekranı, sayaçlar, seviye merdiveni
+assets/js/site.js      ana sayfa: el videosu, yazılan mesaj, kaydırma geçişi
+assets/js/ayar.js      WhatsApp, Instagram ve TikTok hesapları (yalnızca bu dosya doldurulur)
+assets/js/basvuru.js   başvuru formu: bilgileri kaydetmez, hazır WhatsApp mesajı açar
 assets/js/data.js      demo veri ve hesaplamalar
 assets/js/admin.js     admin paneli
 assets/js/yayinci.js   yayıncı ekranı
