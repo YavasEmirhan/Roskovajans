@@ -40,7 +40,7 @@ function amblemGrubu(krom) {
   return g;
 }
 
-/* Avuçtaki süzülen amblem */
+/* Avuçtaki süzülen amblem. Duraklatılmış başlar: gölgelendiriciler arka planda derlenir, oynat(true) deyince akar */
 window.RoskovAmblem = function (canvas) {
   const { r, s, krom } = sahneKur(canvas);
   r.setPixelRatio(Math.max(2, Math.min(devicePixelRatio, 3)));
@@ -54,19 +54,18 @@ window.RoskovAmblem = function (canvas) {
     r.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix();
   };
   new ResizeObserver(boyut).observe(canvas); boyut();
-  let sure = 0, once = 0, calis = true, istek = 0;
+  let sure = 0, once = 0, calis = false, istek = 0;
   function ciz(simdi) {
     istek = 0;
-    if (!calis) return;
     sure += once ? Math.min(0.05, (simdi - once) / 1000) : 0; once = simdi;
     dis.position.y = Math.sin(sure * 1.5) * 0.085;
     amb.rotation.y = 0.5 + Math.sin(sure * 0.9) * 0.38;
     amb.rotation.x = Math.sin(sure * 0.7) * 0.07;
     r.render(s, kam);
-    istek = requestAnimationFrame(ciz);
+    if (calis) istek = requestAnimationFrame(ciz);
   }
-  istek = requestAnimationFrame(ciz);
-  return { oynat(v) { if (v === calis) return; calis = v; once = 0; if (v && !istek) istek = requestAnimationFrame(ciz); } };
+  const hazir = r.compileAsync(s, kam).then(() => { if (!calis) ciz(performance.now()); once = 0; });
+  return { hazir, oynat(v) { if (v === calis) return; calis = v; once = 0; if (v && !istek) istek = requestAnimationFrame(ciz); } };
 };
 
 /* Adım nesneleri */
@@ -134,7 +133,13 @@ window.RoskovNesneler = function (tuvaller) {
     r.render(s, kam);
     o.ctx.clearRect(0, 0, px, px); o.ctx.drawImage(ana, 0, 0);
   }
-  n.forEach(ciz);
+  const kare1 = () => new Promise((t) => requestAnimationFrame(t));
+  n.forEach((x) => { x.kok.visible = true; });
+  let hazir = false;
+  const hazirla = r.compileAsync(s, kam).then(async () => {
+    for (const o of n) { await kare1(); ciz(o); }
+    hazir = true; if (n.some((o) => o.hedef) && !istek) istek = requestAnimationFrame(kare);
+  });
   let istek = 0, once = 0;
   function kare(simdi) {
     const dt = once ? Math.min(0.05, (simdi - once) / 1000) : 0.016; once = simdi;
@@ -148,9 +153,11 @@ window.RoskovNesneler = function (tuvaller) {
     istek = surer ? requestAnimationFrame(kare) : 0;
     if (!istek) once = 0;
   }
-  return function (secili) {
+  const sec = function (secili) {
     if (azHareket) return;
     n.forEach((o, i) => { o.hedef = i === secili ? 1 : 0; });
-    if (!istek) istek = requestAnimationFrame(kare);
+    if (hazir && !istek) istek = requestAnimationFrame(kare);
   };
+  sec.hazir = hazirla;
+  return sec;
 };

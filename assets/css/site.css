@@ -49,7 +49,7 @@ img,video{max-width:100%;display:block}
 
 /* İkinci bölüm: solda yayıncı, sağda yazılar */
 .arka{position:relative;z-index:1;padding:40px 0 40px}
-.js .arka{margin-top:-36svh}
+.js .arka{margin-top:-32svh}
 .arka-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start}
 .figur{position:sticky;top:100px}
 .figur-ic{position:relative;aspect-ratio:4/5;max-height:calc(100svh - 150px);margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 84%,transparent),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 8%,#000 84%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect}
@@ -79,9 +79,10 @@ img,video{max-width:100%;display:block}
 .steps .nesne{display:none}
 .nesneli .steps li{grid-template-columns:132px 1fr;gap:4px 28px;grid-template-rows:auto 1fr;align-content:center}
 .nesneli .steps li::before{content:none}
-.nesneli .steps .nesne{display:block;grid-row:1/3;width:132px;height:132px;opacity:.5;scale:.9;transition:opacity .5s ease-out,scale .6s cubic-bezier(.22,1,.36,1)}
+.nesneli .steps .nesne{display:block;grid-row:1/3;width:132px;height:132px;opacity:0;scale:.9;transition:opacity .5s ease-out,scale .6s cubic-bezier(.22,1,.36,1)}
 .nesneli .steps h3{align-self:end;padding-top:22px}
-.nesneli .steps li.secili .nesne{opacity:1;scale:1}
+.cizili .steps .nesne{opacity:.5}
+.cizili .steps li.secili .nesne{opacity:1;scale:1}
 .faq{margin-top:32px}
 details{border-top:1px solid var(--edge)}
 details:last-child{border-bottom:1px solid var(--edge)}

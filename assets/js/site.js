@@ -28,16 +28,35 @@
     bloklar.forEach(function (b) { gozcu.observe(b); });
   } else bloklar.forEach(function (b) { b.classList.add('gel'); });
 
-  /* 3B kod bir kez yüklenir: önce adım nesneleri, video bitince amblem */
-  var adimlar = [].slice.call(d.querySelectorAll('.steps li')), secNesne = null, kodHazir = false, seciliAdim = -1;
-  var kod = d.createElement('script');
-  kod.src = 'assets/js/amblem3d.js';
-  kod.onload = function () {
-    kodHazir = true;
-    try { secNesne = window.RoskovNesneler([].slice.call(d.querySelectorAll('.nesne'))); d.documentElement.classList.add('nesneli'); if (seciliAdim > -1) secNesne(seciliAdim); } catch (e) { /* WebGL yoksa adımlar numarayla kalır */ }
-    devral();
-  };
-  d.head.appendChild(kod);
+  /* 3B kod sayfa oturunca, parça parça hazırlanır: önce amblem, sonra adım nesneleri.
+     Böylece hemen kaydırmaya başlayan ziyaretçi takılma hissetmez. */
+  var adimlar = [].slice.call(d.querySelectorAll('.steps li')), secNesne = null, seciliAdim = -1, amblem = null, amblemHazir = false;
+  var bosta = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 1500 }); } : function (f) { setTimeout(f, 200); };
+  function nesnesiz() { d.documentElement.classList.remove('nesneli'); }
+  function nesneleriKur() {
+    bosta(function () {
+      try {
+        secNesne = window.RoskovNesneler([].slice.call(d.querySelectorAll('.nesne')));
+        secNesne.hazir.then(function () { d.documentElement.classList.add('cizili'); }, nesnesiz);
+        if (seciliAdim > -1) secNesne(seciliAdim);
+      } catch (e) { nesnesiz(); } // WebGL yoksa adımlar numarayla kalır
+    });
+  }
+  bosta(function () {
+    var kod = d.createElement('script');
+    kod.src = 'assets/js/amblem3d.js';
+    kod.onerror = nesnesiz;
+    kod.onload = function () {
+      if (azHareket) { nesneleriKur(); return; }
+      bosta(function () {
+        try {
+          amblem = window.RoskovAmblem(d.getElementById('amb'));
+          amblem.hazir.then(function () { amblemHazir = true; devral(); nesneleriKur(); }, nesneleriKur);
+        } catch (e) { nesneleriKur(); } // WebGL yoksa video son karesinde kalır
+      });
+    };
+    d.head.appendChild(kod);
+  });
 
   /* Ekranın ortasından geçen öğeyi bildirir */
   function ortadaki(ogeler, aralik, is) {
@@ -85,7 +104,7 @@
   /* Kaydırmaya bağlı sahneler. Hedef kaydırmadan okunur, görüntü ona yumuşayarak yaklaşır:
      fare tekerleği adım adım gelse de geçiş akıcı kalır. Hareket durunca döngü de durur. */
   var pin = d.getElementById('pin'), kareEl = d.getElementById('kare'), perde = d.getElementById('perde'), turBol = d.getElementById('panel');
-  var amblem = null, hedefP = 0, p = -1, hedefT = 0, t = -9, istek = 0, once = 0;
+  var hedefP = 0, p = -1, hedefT = 0, t = -9, istek = 0, once = 0;
   function sinir(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function oku() {
     var r = pin.getBoundingClientRect(), q = turBol.getBoundingClientRect(), y = window.innerHeight;
@@ -99,7 +118,7 @@
     h.style.opacity = sinir(1 - p * 3.2);
     h.style.transform = p ? 'translate3d(' + (-p * 60).toFixed(2) + 'px,0,0)' : '';
     perde.style.opacity = sinir((p - 0.5) / 0.3);
-    if (amblem) amblem.oynat(!kapali);
+    if (devralindi) amblem.oynat(!kapali);
     tel.style.transform = 'perspective(1400px) rotateY(' + (-t * 22).toFixed(2) + 'deg) rotateX(' + (t * 4).toFixed(2) + 'deg)';
   }
   function dongu(simdi) {
@@ -128,10 +147,9 @@
   /* Video bitince: aynı karede kodla çizilen amblem devralır, süzülür; el hafifçe salınır */
   var kare = d.getElementById('kare'), bos = d.getElementById('el-bos'), videoBitti = false, devralindi = false;
   function devral() {
-    if (devralindi || !kodHazir || !videoBitti) return;
+    if (devralindi || !amblemHazir || !videoBitti) return;
     devralindi = true;
-    try { amblem = window.RoskovAmblem(d.getElementById('amb')); }
-    catch (e) { return; } // WebGL yoksa video son karesinde kalır
+    amblem.oynat(p <= 0.82);
     bos.hidden = false;
     requestAnimationFrame(function () { requestAnimationFrame(function () { kare.classList.add('canli'); setTimeout(function () { video.style.visibility = 'hidden'; }, 500); }); });
   }
