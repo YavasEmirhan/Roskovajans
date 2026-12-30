@@ -32,7 +32,7 @@ Yayınlamak için GitHub Pages (Settings › Pages › Branch: `main`, klasör: 
 
 - [ ] WhatsApp, Instagram ve TikTok hesapları (`assets/js/ayar.js`)
 - [ ] KVKK aydınlatma metni (`kvkk.html`)
-- [ ] Yayıncı figürünün görseli ve videosu (`index.html`, ikinci bölüm)
+- [ ] Yayıncı figürünün tam çözünürlüklü görseli (`assets/img/yayinci.webp` şu an önizleme kalitesinde)
 - [ ] Ajans onayı: "katılım ücretsiz", "aynı gün panel bilgisi" ve prim açıklaması
 
 ## Klasörler
@@ -42,6 +42,7 @@ assets/css/style.css   ortak stil (siyah zemin, gümüş/beyaz, canlı yayın k�
 assets/js/fx.js        arka plan ışıltıları
 assets/js/site.js      ana sayfa: el videosu, yazılan mesaj, kaydırma geçişi
 assets/js/ayar.js      WhatsApp, Instagram ve TikTok hesapları (yalnızca bu dosya doldurulur)
+assets/js/amblem3d.js  amblem ve adım nesneleri (kaynağı: kaynak/3d.js)
 assets/js/basvuru.js   başvuru formu: bilgileri kaydetmez, hazır WhatsApp mesajı açar
 assets/js/data.js      demo veri ve hesaplamalar
 assets/js/admin.js     admin paneli

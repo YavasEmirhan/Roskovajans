@@ -62,8 +62,9 @@
     <div class="wrap arka-grid">
       <div class="figur">
         <div class="figur-ic" id="figur">
-          <p class="eksik">[Eksik: yayıncı figürü videosu]</p>
+          <img src="assets/img/yayinci.webp" alt="Kulaklığıyla bilgisayar başında yayın yapan gümüş figür" width="818" height="1024">
         </div>
+        <button class="kalp" id="kalp" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.4 2 12.2 2 8.4A5.4 5.4 0 0 1 7.4 3c1.9 0 3.600.9 4.600 2.500C13 3.900 14.700 3 16.600 3A5.4 5.4 0 0 1 22 8.400c0 3.800-3 7-10 12.600Z"/></svg><span id="kalp-yazi">Kalp gönder</span></button>
       </div>
       <div class="metin">
         <div class="blok">
@@ -75,12 +76,52 @@
         <div class="blok" id="nasil">
           <h2>Başvurudan ilk yayına üç adım.</h2>
           <ol class="steps">
-            <li><h3>Bize yaz</h3><p>Kullanıcı adını yaz, yayın türünü seç. Mesajın WhatsApp'ta hazır açılır, sen gönderirsin.</p></li>
-            <li><h3>Menajerin arasın</h3><p>Hesabına birlikte bakarız, hedefini ve yayın düzenini konuşuruz. Uygun değilsek nedenini söyleriz.</p></li>
-            <li><h3>Daveti onayla, panelin açılsın</h3><p>TikTok uygulamasından ajans davetini kabul edersin. Aynı gün panel giriş bilgilerin gelir.</p></li>
+            <li><canvas class="nesne" width="264" height="264" aria-hidden="true"></canvas><h3>Bize yaz</h3><p>Kullanıcı adını yaz, yayın türünü seç. Mesajın WhatsApp'ta hazır açılır, sen gönderirsin.</p></li>
+            <li><canvas class="nesne" width="264" height="264" aria-hidden="true"></canvas><h3>Menajerin arasın</h3><p>Hesabına birlikte bakarız, hedefini ve yayın düzenini konuşuruz. Uygun değilsek nedenini söyleriz.</p></li>
+            <li><canvas class="nesne" width="264" height="264" aria-hidden="true"></canvas><h3>Daveti onayla, panelin açılsın</h3><p>TikTok uygulamasından ajans davetini kabul edersin. Aynı gün panel giriş bilgilerin gelir.</p></li>
           </ol>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <section class="tur" id="panel">
+    <div class="wrap tur-grid">
+      <div class="durak giris-durak" data-ekran="0">
+        <h2>Ne kazandığını her gün görürsün.</h2>
+        <p class="lead">Roskov'a katılınca sana özel bir panel açılır. Telefonundan bakarsın, kimseye sormana gerek kalmaz.</p>
+      </div>
+      <div class="tel-yer" aria-hidden="true">
+        <div class="tel" id="tel" data-ekran="0">
+          <div class="cam">
+            <div class="ek">
+              <p class="ust-yazi">Kasım elmasın</p>
+              <p class="buyuk">412.000</p>
+              <div class="gunler"><i style="--b:0.81;--i:0"></i><i style="--b:0.08;--i:1"></i><i style="--b:0.03;--i:2"></i><i style="--b:0.72;--i:3"></i><i style="--b:1.00;--i:4"></i><i style="--b:0.34;--i:5"></i><i style="--b:0.62;--i:6"></i><i style="--b:0.90;--i:7"></i><i style="--b:0.25;--i:8"></i><i style="--b:0.53;--i:9"></i><i style="--b:0.81;--i:10"></i><i style="--b:0.03;--i:11"></i><i style="--b:0.44;--i:12"></i><i style="--b:0.72;--i:13"></i><i style="--b:1.00;--i:14"></i><i style="--b:0.03;--i:15"></i><i style="--b:0.62;--i:16"></i><i style="--b:0.90;--i:17"></i><i style="--b:0.25;--i:18"></i><i style="--b:0.53;--i:19"></i><i style="--b:0.81;--i:20"></i><i style="--b:0.08;--i:21"></i><i style="--b:0.44;--i:22"></i><i style="--b:0.72;--i:23"></i><i style="--b:0.03;--i:24"></i><i style="--b:0.34;--i:25"></i><i style="--b:0.62;--i:26"></i></div>
+              <p class="alt-yazi"><span>1 Kasım</span><span>27 Kasım</span></p>
+            </div>
+            <div class="ek">
+              <p class="ust-yazi">Seviyen</p>
+              <div class="halka"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="dol" cx="60" cy="60" r="52" pathLength="100"/></svg><b>4</b></div>
+              <p class="orta">Seviye 5 için<br><b>188.000 elmas</b> kaldı</p>
+            </div>
+            <div class="ek">
+              <p class="ust-yazi">Bu ayki hedeflerin</p>
+              <ul class="hedefler"><li><span>Elmas</span><b>412.000 / 400.000</b><em><i style="--b:1"></i></em></li><li><span>Yayın saati</span><b>58 / 60</b><em><i style="--b:0.97"></i></em></li><li><span>Geçerli gün</span><b>21 / 20</b><em><i style="--b:1"></i></em></li></ul>
+            </div>
+            <div class="ek sohbet">
+              <p class="ust-yazi">Roskov'a mesajın</p>
+              <p class="balon">Merhaba, Roskov'a başvurmak istiyorum.<br>TikTok kullanıcı adım: <b data-on="ad">…</b><br>Yayın türüm: <b data-on="tur">…</b></p>
+            </div>
+            <p class="ornek">Örnek veri</p>
+          </div>
+        </div>
+      </div>
+      <div class="durak" data-ekran="0"><div class="yapis"><h3>Elmasların gün gün</h3><p>Hangi gün kaç elmas topladığını ve ay toplamını tek ekranda görürsün.</p></div></div>
+      <div class="durak" data-ekran="1"><div class="yapis"><h3>Seviyen ve sıradaki eşik</h3><p>Bir üst seviyeye kaç elmas kaldığını bilirsin. Hesabı sen yapmazsın.</p></div></div>
+      <div class="durak" data-ekran="2"><div class="yapis"><h3>Ayın hedefleri</h3><p>Elmas, yayın saati ve geçerli gün hedeflerin yan yana durur. Geride kalırsan ay bitmeden fark edersin.</p></div></div>
+      <div class="son-blok" data-ekran="3">
         <div class="blok" id="basvuru">
           <h2>Başvurun bir mesaj uzağında.</h2>
           <form id="basvuru-form" class="form" novalidate>
@@ -102,7 +143,7 @@
             </fieldset>
             <div class="onizleme">
               <p class="steel">Bize gidecek mesaj</p>
-              <p class="balon">Merhaba, Roskov'a başvurmak istiyorum. TikTok kullanıcı adım: <b id="on-ad">…</b> Yayın türüm: <b id="on-tur">…</b></p>
+              <p class="balon">Merhaba, Roskov'a başvurmak istiyorum. TikTok kullanıcı adım: <b data-on="ad">…</b> Yayın türüm: <b data-on="tur">…</b></p>
             </div>
             <button class="btn btn-main" type="submit">Mesajı WhatsApp'ta aç</button>
             <p class="durum" id="durum" role="status"></p>

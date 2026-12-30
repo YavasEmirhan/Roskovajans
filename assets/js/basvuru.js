@@ -2,9 +2,8 @@
 (function () {
   'use strict';
   var d = document, ayar = window.ROSKOV_AYAR || {};
-  var form = d.getElementById('basvuru-form'), ad = d.getElementById('kadi'), figur = d.getElementById('figur');
+  var form = d.getElementById('basvuru-form'), ad = d.getElementById('kadi');
   var adHata = d.getElementById('kadi-hata'), turHata = d.getElementById('tur-hata'), durum = d.getElementById('durum');
-  var onAd = d.getElementById('on-ad'), onTur = d.getElementById('on-tur');
   var numara = String(ayar.whatsapp || '').replace(/\D/g, '');
 
   // Profil bağlantısı yapıştırılsa da yalnızca kullanıcı adı kalır
@@ -14,16 +13,10 @@
   }
   function tur() { var s = form.querySelector('input[name=tur]:checked'); return s ? s.value : ''; }
 
-  var sonmeSaati;
-  function parla() {
-    figur.classList.add('parlak');
-    clearTimeout(sonmeSaati);
-    sonmeSaati = setTimeout(function () { figur.classList.remove('parlak'); }, 900);
+  function yaz(ne, deger) {
+    [].forEach.call(d.querySelectorAll('[data-on=' + ne + ']'), function (b) { b.textContent = deger || '…'; });
   }
-  function onizle() {
-    onAd.textContent = temizAd() ? '@' + temizAd() : '…';
-    onTur.textContent = tur() || '…';
-  }
+  function onizle() { yaz('ad', temizAd() && '@' + temizAd()); yaz('tur', tur()); }
   function hata(kutu, alan, yazi) {
     kutu.textContent = yazi;
     alan.setAttribute('aria-invalid', yazi ? 'true' : 'false');
@@ -37,7 +30,7 @@
 
   var turler = d.getElementById('turler');
   form.addEventListener('input', function (e) {
-    onizle(); parla(); durum.textContent = '';
+    onizle(); durum.textContent = '';
     if (e.target === ad && adHata.textContent) adKontrol();
     if (e.target.name === 'tur') hata(turHata, turler, '');
   });
