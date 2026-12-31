@@ -25,14 +25,14 @@ Yayınlamak için GitHub Pages (Settings › Pages › Branch: `main`, klasör: 
 
 1. Giriş ve yetki: ajans sahibi, menajer, yayıncı rolleri; yayıncı yalnızca kendi verisini görmeli.
 2. Veri: TikTok LIVE Backstage dışa aktarma dosyasının panele yüklenmesi (dosya biçimi ajanstan alınacak örnekle kesinleşir).
-3. KVKK aydınlatma metni (`kvkk.html` şu an yer tutucu) ve gerekiyorsa açık rıza.
+3. KVKK aydınlatma metni (`kvkk.html`, taslak) ve gerekiyorsa açık rıza.
 4. Oyunlar bölümü (sonraki aşama).
 
 ## Canlıya alma
 
 Önce içerik:
 
-- [ ] `kvkk.html`: onaylı aydınlatma metni yerleştirilir (şu an yer tutucu)
+- [ ] `kvkk.html` ve `acik-riza.html`: taslak metinlerdeki [Eksik] alanlar doldurulur, hukukçu onaylar, [Taslak] satırı kaldırılır
 - [ ] Ajans onayı: "katılım ücretsiz", "aynı gün panel bilgisi" ve prim açıklaması (`index.html`)
 - [ ] `assets/js/ayar.js`: WhatsApp numarası, Instagram ve TikTok kullanıcı adları
 - [ ] `assets/img/yayinci.webp` ve `assets/img/koltuk.webp`: tam çözünürlüklü görseller (şu an önizleme kalitesinde)
@@ -40,7 +40,7 @@ Yayınlamak için GitHub Pages (Settings › Pages › Branch: `main`, klasör: 
 Sonra yayın:
 
 1. `assets/js/ayar.js` içinde `yayinda: true` yapılır. Demo şeridi, [Eksik] yazıları ve demo panel bağlantıları gizlenir.
-2. Sunucuya şunlar yüklenir: `index.html`, `kvkk.html`, `assets/`. Panellerde henüz şifre yok; `admin.html` ve `yayinci.html` **yüklenmez**. `kaynak/` ve `README.md` de gerekmez.
+2. Sunucuya şunlar yüklenir: `index.html`, `kvkk.html`, `acik-riza.html`, `assets/`. Panellerde henüz şifre yok; `admin.html` ve `yayinci.html` **yüklenmez**. `kaynak/` ve `README.md` de gerekmez.
 3. Alan adı bağlanır, HTTPS açılır.
 4. `index.html` içindeki `og:image` adresi yeni alan adıyla değiştirilir (WhatsApp ve Instagram paylaşım görseli).
 5. Telefondan form denenir: WhatsApp doğru numarayla ve hazır mesajla açılmalı.
@@ -48,7 +48,7 @@ Sonra yayın:
 ## Klasörler
 
 ```
-assets/css/site.css    ana sayfa ve KVKK sayfası
+assets/css/site.css    ana sayfa, KVKK ve açık rıza sayfaları
 assets/css/panel.css   yayıncı ve ajans panelleri
 assets/js/site.js      ana sayfa: el videosu, yazılan mesaj, kamera uçuşu, panel turu
 assets/js/ayar.js      yayın anahtarı, WhatsApp, Instagram ve TikTok hesapları (yalnızca bu dosya doldurulur)
