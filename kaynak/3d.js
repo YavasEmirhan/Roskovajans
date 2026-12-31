@@ -228,23 +228,22 @@ gl_PointSize = clamp(boy * olcu * D / max(u, 1.), 1., 7. * olcu); a = guc * smoo
   };
 };
 
-/* Adım nesneleri ve sayfa sonundaki amblem tek WebGL bağlamını paylaşır; yalnızca hareket eden nesne yeniden çizilir */
+/* Adım nesneleri tek WebGL bağlamını paylaşır; yalnızca hareket eden nesne yeniden çizilir */
 window.RoskovNesneler = function (tuvaller) {
   const ana = document.createElement('canvas'), { r, s, krom } = sahneKur(ana);
   const px = 264;
   r.setPixelRatio(1); r.setSize(px, px, false);
   const kam = new PerspectiveCamera(30, 1, 0.1, 50); kam.position.set(0, 0.25, 6.4); kam.lookAt(0, 0, 0);
-  const uret = [mesajBalonu, kulaklik, anahtar, amblemGrubu];
+  const uret = [mesajBalonu, kulaklik, anahtar];
   const n = tuvaller.map((t, i) => {
     t.width = t.height = px;
     const g = uret[i](krom), kok = new Group(); kok.add(g); kok.visible = false; s.add(kok);
-    return { kok, ctx: t.getContext('2d'), hedef: 0, guc: 0, sure: 0, yaprak: i === 3 ? g.children : null, acHedef: 0, ac: 0 };
+    return { kok, ctx: t.getContext('2d'), hedef: 0, guc: 0, sure: 0 };
   });
   function ciz(o) {
     n.forEach((x) => { x.kok.visible = x === o; });
     o.kok.rotation.set(-0.1 + Math.sin(o.sure * 0.9) * 0.08 * o.guc, -0.5 + o.guc * (0.5 + Math.sin(o.sure * 1.1) * 0.5), 0);
     o.kok.position.y = Math.sin(o.sure * 1.5) * 0.06 * o.guc;
-    if (o.yaprak) o.yaprak.forEach((y, i) => { const t = Math.PI / 4 + i * Math.PI / 2; y.position.set(Math.cos(t) * o.ac * 0.42, Math.sin(t) * o.ac * 0.42, 0); y.rotation.y = o.ac * 0.5; });
     r.render(s, kam);
     o.ctx.clearRect(0, 0, px, px); o.ctx.drawImage(ana, 0, 0);
   }
@@ -261,16 +260,16 @@ window.RoskovNesneler = function (tuvaller) {
     let surer = false;
     n.forEach((o) => {
       if (!o.hedef && o.guc < 0.002) return;
-      o.guc = MathUtils.damp(o.guc, o.hedef, 4, dt); o.ac = MathUtils.damp(o.ac, o.acHedef, 7, dt); o.sure += dt;
+      o.guc = MathUtils.damp(o.guc, o.hedef, 4, dt); o.sure += dt;
       if (!o.hedef && o.guc < 0.002) { o.guc = 0; o.sure = 0; }
       ciz(o); surer = true;
     });
     istek = surer ? requestAnimationFrame(kare) : 0;
     if (!istek) once = 0;
   }
-  const sec = function (secili, acik) {
+  const sec = function (secili) {
     if (azHareket) return;
-    n.forEach((o, i) => { o.hedef = i === secili ? 1 : 0; o.acHedef = acik && i === secili ? 1 : 0; });
+    n.forEach((o, i) => { o.hedef = i === secili ? 1 : 0; });
     if (hazir && !istek) istek = requestAnimationFrame(kare);
   };
   sec.hazir = hazirla;

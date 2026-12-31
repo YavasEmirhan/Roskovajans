@@ -7,8 +7,8 @@
   var numara = String(ayar.whatsapp || '').replace(/\D/g, '');
 
   // Profil bağlantısı yapıştırılsa da yalnızca kullanıcı adı kalır
-  function temizAd() {
-    var v = ad.value.trim(), m = v.match(/tiktok\.com\/@([^/?#\s]+)/i);
+  function temizAd(alan) {
+    var v = (alan || ad).value.trim(), m = v.match(/tiktok\.com\/@([^/?#\s]+)/i);
     return (m ? m[1] : v).replace(/^@+/, '');
   }
   function tur() { var s = form.querySelector('input[name=tur]:checked'); return s ? s.value : ''; }
@@ -47,6 +47,20 @@
     durum.textContent = 'WhatsApp açıldı. Başvurun, mesajı gönderince bize ulaşır.';
   });
   onizle();
+
+  /* Sayfa sonundaki kısa satır: yazılan ad forma taşınır, geriye yalnızca yayın türü kalır */
+  var hizli = d.getElementById('hizli'), hizliAd = d.getElementById('hizli-ad'), kapanis = d.getElementById('kapanis'), saat;
+  hizliAd.addEventListener('input', function () {
+    kapanis.classList.add('yaziyor'); clearTimeout(saat);
+    saat = setTimeout(function () { kapanis.classList.remove('yaziyor'); }, 700);
+  });
+  hizli.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = temizAd(hizliAd), dolu = !!v;
+    if (dolu) { ad.value = v; onizle(); dolu = adKontrol(); }
+    d.getElementById('basvuru').scrollIntoView();
+    (dolu ? form.querySelector('input[name=tur]:checked') || form.querySelector('input[name=tur]') : ad).focus({ preventScroll: true });
+  });
 
   /* Footer'daki hesaplar */
   var sosyal = d.getElementById('sosyal');

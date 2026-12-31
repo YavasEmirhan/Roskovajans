@@ -35,7 +35,7 @@ Yayınlamak için GitHub Pages (Settings › Pages › Branch: `main`, klasör: 
 - [ ] `kvkk.html`: onaylı aydınlatma metni yerleştirilir (şu an yer tutucu)
 - [ ] Ajans onayı: "katılım ücretsiz", "aynı gün panel bilgisi" ve prim açıklaması (`index.html`)
 - [ ] `assets/js/ayar.js`: WhatsApp numarası, Instagram ve TikTok kullanıcı adları
-- [ ] `assets/img/yayinci.webp`: figürün tam çözünürlüklü görseli (şu an önizleme kalitesinde)
+- [ ] `assets/img/yayinci.webp` ve `assets/img/koltuk.webp`: tam çözünürlüklü görseller (şu an önizleme kalitesinde)
 
 Sonra yayın:
 

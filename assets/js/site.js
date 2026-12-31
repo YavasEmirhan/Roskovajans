@@ -30,9 +30,9 @@
 
   /* 3B kod sayfa oturunca, parça parça hazırlanır: önce amblem, sonra adım nesneleri.
      Böylece hemen kaydırmaya başlayan ziyaretçi takılma hissetmez. */
-  var adimlar = [].slice.call(d.querySelectorAll('.steps li')), secNesne = null, seciliAdim = -1, sahne = null, sahneHazir = false, cagriIcinde = false, cagriUstunde = false;
+  var adimlar = [].slice.call(d.querySelectorAll('.steps li')), secNesne = null, seciliAdim = -1, sahne = null, sahneHazir = false;
   var bosta = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 1500 }); } : function (f) { setTimeout(f, 200); };
-  function nesneSec() { if (secNesne) secNesne(seciliAdim > -1 ? seciliAdim : cagriIcinde ? 3 : -1, cagriUstunde); }
+  function nesneSec() { if (secNesne) secNesne(seciliAdim); }
   function sahnesiz() { d.documentElement.classList.remove('sahneli'); nesneleriKur(); if (!azHareket) uyan(); }
   function nesnesiz() { d.documentElement.classList.remove('nesneli'); }
   function nesneleriKur() {
@@ -66,7 +66,7 @@
 
   /* Ekranın ortasından geçen öğeyi bildirir */
   function ortadaki(ogeler, aralik, is) {
-    if (!('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) { ogeler.forEach(function (o) { is(o, true); }); return; }
     var g = new IntersectionObserver(function (l) { l.forEach(function (e) { is(e.target, e.isIntersecting); }); }, { rootMargin: aralik });
     ogeler.forEach(function (o) { g.observe(o); });
   }
@@ -78,17 +78,8 @@
     if (icinde) seciliAdim = i; else if (seciliAdim === i) seciliAdim = -1; else return;
     nesneSec();
   });
-  var cagri = d.getElementById('cagri');
-  ortadaki([cagri], '-8% 0px -8% 0px', function (o, icinde) { cagriIcinde = icinde; nesneSec(); });
-  ['pointerenter', 'focus'].forEach(function (o) { cagri.addEventListener(o, function () { cagriUstunde = true; nesneSec(); }); });
-  ['pointerleave', 'blur'].forEach(function (o) { cagri.addEventListener(o, function () { cagriUstunde = false; nesneSec(); }); });
-  /* Sayfa sonundaki isim: ışık işaretçiyi izler */
-  var isim = d.getElementById('isim');
-  isim.parentNode.addEventListener('pointermove', function (e) {
-    var k = isim.getBoundingClientRect();
-    isim.style.setProperty('--x', ((e.clientX - k.left) / k.width * 100).toFixed(1) + '%');
-    isim.style.setProperty('--y', ((e.clientY - k.top) / k.height * 100).toFixed(1) + '%');
-  });
+  /* Kapanış: sahne görününce ekran yanar */
+  ortadaki([d.getElementById('kapanis')], '-30% 0px -30% 0px', function (o, icinde) { if (icinde) o.classList.add('yandi'); });
 
   /* Panel turu: hangi durak ortadaysa telefonda o ekran açılır */
   var tel = d.getElementById('tel'), duraklar = [].slice.call(d.querySelectorAll('[data-ekran]:not(.tel)'));
