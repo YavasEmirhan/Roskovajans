@@ -36,6 +36,8 @@
   function sahnesiz() { d.documentElement.classList.remove('sahneli'); nesneleriKur(); if (!azHareket) uyan(); }
   function nesnesiz() { d.documentElement.classList.remove('nesneli'); }
   function nesneleriKur() {
+    // Kamera uçarken hazırlık yapılmaz; başlangıçta ya da varışta beklenir
+    if (sahneHazir && p > 0.002 && !indi) { setTimeout(nesneleriKur, 200); return; }
     bosta(function () {
       try {
         secNesne = window.RoskovNesneler([].slice.call(d.querySelectorAll('.nesne')));
