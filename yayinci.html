@@ -4,35 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Yayıncı paneli — Roskov Media Ajans</title>
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>Yayıncı paneli | Roskov Media Ajans</title>
 <link rel="icon" href="assets/img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/panel.css">
 </head>
-<body data-stars="26">
-<p class="demo">Demo veri · Bu ekrandaki yayıncı, rakamlar ve prim kuralları örnektir. Değişiklikler kaydedilmez.</p>
-<header style="background:rgba(0,0,0,.85);border-bottom:1px solid var(--line)">
-<div class="wrap" style="max-width:1080px;padding-top:16px">
-<div class="row">
-<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
-<a href="index.html" aria-label="Roskov web sitesi"><img src="assets/img/roskov-wordmark.jpg" alt="Roskov Media Ajans" width="130" height="51"></a>
-<div><h1 id="selam" style="font-size:24px"></h1><p id="alt" class="sm mut"></p></div>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-<span id="seviye" class="pill of"></span>
-<label class="sm mut">Demo yayıncı <select id="kim" class="in" style="width:auto;margin-left:6px"></select></label>
-</div>
-</div>
-<nav id="tabs" class="tabs" aria-label="Panel sekmeleri"></nav>
-</div>
+<body>
+<a class="skip" href="#view">İçeriğe geç</a>
+<p class="demo">Demo veri. Bu ekrandaki yayıncı, rakamlar ve prim kuralları örnektir; değişiklikler kaydedilmez.</p>
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" aria-label="Roskov web sitesi"><picture><source srcset="assets/img/roskov-logo-sm.webp" type="image/webp"><img src="assets/img/roskov-logo-sm.png" alt="Roskov Media Ajans" width="113" height="52"></picture></a>
+    <label class="yan">Demo yayıncı <select id="kim" class="in"></select></label>
+  </div>
 </header>
-<main class="wrap" style="max-width:1080px;padding-top:20px;padding-bottom:20px">
-<div id="view" style="display:flex;flex-direction:column;gap:16px"></div>
-<p class="sm" style="display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px"><a href="index.html" style="padding:12px 0">Web sitesine dön</a><a href="admin.html" style="padding:12px 0">Ajans panelini gör</a></p>
+<main>
+  <div class="wrap">
+    <div class="karsila">
+      <div><h1 id="selam"></h1><p id="alt" class="mut"></p></div>
+      <span id="seviye" class="rozet"></span>
+    </div>
+    <nav id="tabs" class="tabs" aria-label="Panel sekmeleri"></nav>
+    <div id="view" class="akis" tabindex="-1" style="padding:24px 0"></div>
+    <p class="row" style="justify-content:flex-start;gap:4px 26px;padding-bottom:32px"><a class="link" style="padding:10px 0" href="index.html">Web sitesine dön</a><a class="link" style="padding:10px 0" href="admin.html">Ajans panelini gör</a></p>
+  </div>
 </main>
-<script src="assets/js/fx.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/yayinci.js"></script>
 </body>

@@ -27,6 +27,9 @@ img,video{max-width:100%;display:block}
 .btn-main:hover{background:#fff}
 .lead{font-size:19px;line-height:1.55;color:var(--steel);max-width:32em}
 .eksik{color:#FFD28A}
+/* ayar.js içinde yayinda: true olunca */
+.yayinda .demo,.yayinda [data-demo],.yayinda #sosyal-eksik{display:none}
+.yayinda .hero{min-height:calc(100svh - 69px)}
 
 .demo{background:#17181C;color:var(--steel);font-size:14px;text-align:center;padding:8px 16px}
 .top{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}

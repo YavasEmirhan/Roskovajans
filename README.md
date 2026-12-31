@@ -28,20 +28,30 @@ Yayınlamak için GitHub Pages (Settings › Pages › Branch: `main`, klasör: 
 3. KVKK aydınlatma metni (`kvkk.html` şu an yer tutucu) ve gerekiyorsa açık rıza.
 4. Oyunlar bölümü (sonraki aşama).
 
-## Yayından önce doldurulacaklar
+## Canlıya alma
 
-- [ ] WhatsApp, Instagram ve TikTok hesapları (`assets/js/ayar.js`)
-- [ ] KVKK aydınlatma metni (`kvkk.html`)
-- [ ] Yayıncı figürünün tam çözünürlüklü görseli (`assets/img/yayinci.webp` şu an önizleme kalitesinde)
-- [ ] Ajans onayı: "katılım ücretsiz", "aynı gün panel bilgisi" ve prim açıklaması
+Önce içerik:
+
+- [ ] `kvkk.html`: onaylı aydınlatma metni yerleştirilir (şu an yer tutucu)
+- [ ] Ajans onayı: "katılım ücretsiz", "aynı gün panel bilgisi" ve prim açıklaması (`index.html`)
+- [ ] `assets/js/ayar.js`: WhatsApp numarası, Instagram ve TikTok kullanıcı adları
+- [ ] `assets/img/yayinci.webp`: figürün tam çözünürlüklü görseli (şu an önizleme kalitesinde)
+
+Sonra yayın:
+
+1. `assets/js/ayar.js` içinde `yayinda: true` yapılır. Demo şeridi, [Eksik] yazıları ve demo panel bağlantıları gizlenir.
+2. Sunucuya şunlar yüklenir: `index.html`, `kvkk.html`, `assets/`. Panellerde henüz şifre yok; `admin.html` ve `yayinci.html` **yüklenmez**. `kaynak/` ve `README.md` de gerekmez.
+3. Alan adı bağlanır, HTTPS açılır.
+4. `index.html` içindeki `og:image` adresi yeni alan adıyla değiştirilir (WhatsApp ve Instagram paylaşım görseli).
+5. Telefondan form denenir: WhatsApp doğru numarayla ve hazır mesajla açılmalı.
 
 ## Klasörler
 
 ```
-assets/css/style.css   ortak stil (siyah zemin, gümüş/beyaz, canlı yayın kırmızısı)
-assets/js/fx.js        arka plan ışıltıları
+assets/css/site.css    ana sayfa ve KVKK sayfası
+assets/css/panel.css   yayıncı ve ajans panelleri
 assets/js/site.js      ana sayfa: el videosu, yazılan mesaj, kaydırma geçişi
-assets/js/ayar.js      WhatsApp, Instagram ve TikTok hesapları (yalnızca bu dosya doldurulur)
+assets/js/ayar.js      yayın anahtarı, WhatsApp, Instagram ve TikTok hesapları (yalnızca bu dosya doldurulur)
 assets/js/amblem3d.js  amblem ve adım nesneleri (kaynağı: kaynak/3d.js)
 assets/js/basvuru.js   başvuru formu: bilgileri kaydetmez, hazır WhatsApp mesajı açar
 assets/js/data.js      demo veri ve hesaplamalar

@@ -41,7 +41,7 @@
     hata(turHata, turler, t ? '' : 'Bir yayın türü seç.');
     if (!adTamam) { ad.focus(); return; }
     if (!t) { form.querySelector('input[name=tur]').focus(); return; }
-    if (!numara) { durum.textContent = 'Başvuru hattı henüz açılmadı. [Eksik: WhatsApp numarası]'; return; }
+    if (!numara) { durum.textContent = ayar.yayinda ? 'Başvuru hattımız çok yakında açılıyor.' : 'Başvuru hattı henüz açılmadı. [Eksik: WhatsApp numarası]'; return; }
     var mesaj = 'Merhaba, Roskov\'a başvurmak istiyorum.\nTikTok kullanıcı adım: @' + temizAd() + '\nYayın türüm: ' + t;
     window.open('https://wa.me/' + numara + '?text=' + encodeURIComponent(mesaj), '_blank', 'noopener');
     durum.textContent = 'WhatsApp açıldı. Başvurun, mesajı gönderince bize ulaşır.';
@@ -58,5 +58,6 @@
   if (numara) hesap('WhatsApp', 'https://wa.me/' + numara);
   if (ayar.instagram) hesap('Instagram', 'https://www.instagram.com/' + encodeURIComponent(ayar.instagram));
   if (ayar.tiktok) hesap('TikTok', 'https://www.tiktok.com/@' + encodeURIComponent(ayar.tiktok));
-  if (sosyal.children.length) d.getElementById('sosyal-eksik').hidden = true;
+  d.getElementById('sosyal-eksik').textContent = [['WhatsApp', numara], ['Instagram', ayar.instagram], ['TikTok', ayar.tiktok]]
+    .filter(function (x) { return !x[1]; }).map(function (x) { return '[Eksik: ' + x[0] + ']'; }).join(' ');
 })();
