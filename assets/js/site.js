@@ -44,7 +44,7 @@
       } catch (e) { nesnesiz(); } // WebGL yoksa adımlar numarayla kalır
     });
   }
-  bosta(function () {
+  setTimeout(function () {
     var kod = d.createElement('script');
     kod.src = 'assets/js/amblem3d.js';
     kod.onerror = function () { nesnesiz(); d.documentElement.classList.remove('sahneli'); };
@@ -60,7 +60,7 @@
       });
     };
     d.head.appendChild(kod);
-  });
+  }, 0);
 
   /* Ekranın ortasından geçen öğeyi bildirir */
   function ortadaki(ogeler, aralik, is) {

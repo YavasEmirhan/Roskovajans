@@ -131,11 +131,11 @@ float m = min(1., vUv.x / .08) * min(1., (1. - vUv.x) / .16) * min(1., vUv.y / .
   s.add(amb);
 
   // Yol boyunca nesneler: [tür, açı, yarıçap, derinlik payı, boy]
-  const kalip = [kalp3(krom), mesajBalonu(krom), elmas3(krom), kulaklik(krom), amblemGrubu(krom)];
+  const kalip = [], kalipUret = [kalp3, mesajBalonu, elmas3, kulaklik, amblemGrubu];
   const yol = [[2, 2.5, 1, 0, 0.95], [0, -0.5, 0.95, 0.07, 0.8], [1, 3.7, 1.05, 0.16, 1], [4, 0.75, 1.1, 0.23, 0.8], [0, 1.9, 0.9, 0.31, 0.62], [3, -0.95, 1.15, 0.38, 1.05], [2, 0.15, 1, 0.46, 0.7],
     [1, 2.2, 1.2, 0.54, 0.85], [0, 4.2, 1, 0.6, 0.9], [4, 5.6, 1.05, 0.68, 0.7], [2, 1.2, 1.1, 0.75, 0.95], [0, 0.4, 1.15, 0.84, 0.7], [3, 3.4, 1.3, 0.9, 0.9], [0, 5.1, 1.1, 1, 0.75],
     [1, 0.55, 0.8, 1.13, 0.7], [2, -0.62, 0.85, 1.2, 0.75], [4, 0.05, 1.05, 1.27, 0.6], [0, 2.3, 1.15, 1.22, 0.5]]
-    .map((d) => { const k = new Group(); k.add(kalip[d[0]].clone()); s.add(k); return { k, d }; });
+    .map((d) => { const k = new Group(); s.add(k); return { k, d }; });
 
   // Toz: hızı ve derinliği hissettirir
   const TOZ = 900, konum = new Float32Array(TOZ * 3), boy = new Float32Array(TOZ);
@@ -163,7 +163,7 @@ gl_PointSize = clamp(boy * olcu * D / max(u, 1.), 1., 7. * olcu); a = guc * smoo
     fig.position.set(X(b.fig), Y(b.fig), -YOL); fig.scale.set(b.fig.w, b.fig.h, 1);
     const ro = resim.oran, kb = b.fig.w / b.fig.h; figM.uniforms.kirp.value.set(Math.min(1, kb / ro), Math.min(1, ro / kb));
     const k = MathUtils.clamp(W / 1440, 0.5, 1.35), rx = Math.max(W * 0.5, 230), ry = H * 0.46;
-    yol.forEach((o) => { const d = o.d; o.k.position.set(Math.cos(d[1]) * rx * d[2], Math.sin(d[1]) * ry * d[2], -D * (0.35 + d[3] * 2.5)); o.k.children[0].scale.setScalar(78 * k * d[4]); });
+    yol.forEach((o) => { const d = o.d; o.k.position.set(Math.cos(d[1]) * rx * d[2], Math.sin(d[1]) * ry * d[2], -D * (0.35 + d[3] * 2.5)); o.k.scale.setScalar(78 * k * d[4]); });
     toz.scale.set(W * 1.3, H * 1.2, YOL + D * 0.4); toz.position.z = -YOL;
     tozM.uniforms.D.value = D;
   }
@@ -205,9 +205,21 @@ gl_PointSize = clamp(boy * olcu * D / max(u, 1.), 1., 7. * olcu); a = guc * smoo
   const hazir = Promise.all([doku(resim.el), doku(resim.derinlik), doku(resim.figur)]).then(async (t) => {
     elM.uniforms.harita.value = t[0]; elM.uniforms.derinlik.value = t[1]; figM.uniforms.harita.value = t[2];
     resim.oran = t[2].image.width / t[2].image.height; olc(B);
-    await r.compileAsync(s, kam);
-    // Her nesne bir kez çizilir ki uçuş sırasında ilk kez karşılaşılan bir şey kalmasın
-    for (const x of [0.12, 0.4, 0.8, 0]) { await new Promise((k) => requestAnimationFrame(k)); p = x; ciz(); }
+    // Hazırlık karelere bölünür: her karede tek bir parça üretilir, derlenir ve bir kez çizilir.
+    // Böylece hemen kaydırmaya başlayan ziyaretçi takılma hissetmez, uçuşta da ilk kez karşılaşılan bir şey kalmaz.
+    const sira = () => new Promise((k) => requestAnimationFrame(() => setTimeout(k, 0)));
+    const parcalar = [amb, elK, fig, toz], isit = async (o) => {
+      s.children.forEach((c) => { if (!c.isLight) c.visible = false; });
+      o.visible = true; await r.compileAsync(o, kam, s); await sira(); r.render(s, kam); await sira();
+    };
+    parcalar.concat(yol.map((o) => o.k)).forEach((o) => { o.visible = false; });
+    for (const o of parcalar) await isit(o);
+    for (let i = 0; i < kalipUret.length; i++) {
+      kalip[i] = kalipUret[i](krom); await sira();
+      yol.forEach((o) => { if (o.d[0] === i) o.k.add(kalip[i].clone()); });
+      await isit(yol.find((o) => o.d[0] === i).k);
+    }
+    ciz();
   });
   return {
     hazir, olc, D: () => D, YOL: () => YOL, ilerleme: (x) => yum(x, 0, 1) * 0.75 + x * 0.25,
