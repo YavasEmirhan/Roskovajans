@@ -50,9 +50,9 @@ Sonra yayın:
 ```
 assets/css/site.css    ana sayfa ve KVKK sayfası
 assets/css/panel.css   yayıncı ve ajans panelleri
-assets/js/site.js      ana sayfa: el videosu, yazılan mesaj, kaydırma geçişi
+assets/js/site.js      ana sayfa: el videosu, yazılan mesaj, kamera uçuşu, panel turu
 assets/js/ayar.js      yayın anahtarı, WhatsApp, Instagram ve TikTok hesapları (yalnızca bu dosya doldurulur)
-assets/js/amblem3d.js  amblem ve adım nesneleri (kaynağı: kaynak/3d.js)
+assets/js/amblem3d.js  kamera uçuşu, amblem ve nesneler (kaynağı: kaynak/3d.js)
 assets/js/basvuru.js   başvuru formu: bilgileri kaydetmez, hazır WhatsApp mesajı açar
 assets/js/data.js      demo veri ve hesaplamalar
 assets/js/admin.js     admin paneli

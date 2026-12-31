@@ -30,29 +30,33 @@
 
   /* 3B kod sayfa oturunca, parça parça hazırlanır: önce amblem, sonra adım nesneleri.
      Böylece hemen kaydırmaya başlayan ziyaretçi takılma hissetmez. */
-  var adimlar = [].slice.call(d.querySelectorAll('.steps li')), secNesne = null, seciliAdim = -1, amblem = null, amblemHazir = false;
+  var adimlar = [].slice.call(d.querySelectorAll('.steps li')), secNesne = null, seciliAdim = -1, sahne = null, sahneHazir = false, cagriIcinde = false, cagriUstunde = false;
   var bosta = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 1500 }); } : function (f) { setTimeout(f, 200); };
+  function nesneSec() { if (secNesne) secNesne(seciliAdim > -1 ? seciliAdim : cagriIcinde ? 3 : -1, cagriUstunde); }
+  function sahnesiz() { d.documentElement.classList.remove('sahneli'); nesneleriKur(); if (!azHareket) uyan(); }
   function nesnesiz() { d.documentElement.classList.remove('nesneli'); }
   function nesneleriKur() {
     bosta(function () {
       try {
         secNesne = window.RoskovNesneler([].slice.call(d.querySelectorAll('.nesne')));
         secNesne.hazir.then(function () { d.documentElement.classList.add('cizili'); }, nesnesiz);
-        if (seciliAdim > -1) secNesne(seciliAdim);
+        nesneSec();
       } catch (e) { nesnesiz(); } // WebGL yoksa adımlar numarayla kalır
     });
   }
   bosta(function () {
     var kod = d.createElement('script');
     kod.src = 'assets/js/amblem3d.js';
-    kod.onerror = nesnesiz;
+    kod.onerror = function () { nesnesiz(); d.documentElement.classList.remove('sahneli'); };
     kod.onload = function () {
       if (azHareket) { nesneleriKur(); return; }
       bosta(function () {
         try {
-          amblem = window.RoskovAmblem(d.getElementById('amb'));
-          amblem.hazir.then(function () { amblemHazir = true; devral(); nesneleriKur(); }, nesneleriKur);
-        } catch (e) { nesneleriKur(); } // WebGL yoksa video son karesinde kalır
+          var kucuk = matchMedia('(max-width: 700px)').matches;
+          sahne = window.RoskovSahne(d.getElementById('sahne'), { el: 'assets/img/hero-el' + (kucuk ? '-720' : '') + '.webp', derinlik: 'assets/img/hero-el-derinlik.png', figur: figur.querySelector('img').getAttribute('src') });
+          olcu();
+          sahne.hazir.then(function () { sahneHazir = true; devral(); nesneleriKur(); }, sahnesiz);
+        } catch (e) { sahne = null; sahnesiz(); } // WebGL yoksa geçiş yumuşak bir kararmaya döner
       });
     };
     d.head.appendChild(kod);
@@ -70,7 +74,18 @@
     li.classList.toggle('secili', icinde);
     var i = adimlar.indexOf(li);
     if (icinde) seciliAdim = i; else if (seciliAdim === i) seciliAdim = -1; else return;
-    if (secNesne) secNesne(seciliAdim);
+    nesneSec();
+  });
+  var cagri = d.getElementById('cagri');
+  ortadaki([cagri], '-8% 0px -8% 0px', function (o, icinde) { cagriIcinde = icinde; nesneSec(); });
+  ['pointerenter', 'focus'].forEach(function (o) { cagri.addEventListener(o, function () { cagriUstunde = true; nesneSec(); }); });
+  ['pointerleave', 'blur'].forEach(function (o) { cagri.addEventListener(o, function () { cagriUstunde = false; nesneSec(); }); });
+  /* Sayfa sonundaki isim: ışık işaretçiyi izler */
+  var isim = d.getElementById('isim');
+  isim.parentNode.addEventListener('pointermove', function (e) {
+    var k = isim.getBoundingClientRect();
+    isim.style.setProperty('--x', ((e.clientX - k.left) / k.width * 100).toFixed(1) + '%');
+    isim.style.setProperty('--y', ((e.clientY - k.top) / k.height * 100).toFixed(1) + '%');
   });
 
   /* Panel turu: hangi durak ortadaysa telefonda o ekran açılır */
@@ -103,35 +118,63 @@
 
   /* Kaydırmaya bağlı sahneler. Hedef kaydırmadan okunur, görüntü ona yumuşayarak yaklaşır:
      fare tekerleği adım adım gelse de geçiş akıcı kalır. Hareket durunca döngü de durur. */
-  var pin = d.getElementById('pin'), kareEl = d.getElementById('kare'), perde = d.getElementById('perde'), turBol = d.getElementById('panel');
-  var hedefP = 0, p = -1, hedefT = 0, t = -9, istek = 0, once = 0;
+  var pin = d.getElementById('pin'), kareEl = d.getElementById('kare'), tuval = d.getElementById('sahne'), kok = d.documentElement, turBol = d.getElementById('panel');
+  var hedefP = 0, p = -1, hedefT = 0, t = -9, istek = 0, once = 0, UST = 69, kayma = 0, figKayma = 0, merkez = [0, 0];
   function sinir(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function oku() {
     var r = pin.getBoundingClientRect(), q = turBol.getBoundingClientRect(), y = window.innerHeight;
-    hedefP = sinir((69 - r.top) / (r.height - (y - 69)));
+    hedefP = sinir((UST - r.top) / (r.height - (y - UST)));
     hedefT = sinir((y - q.top) / (q.height + y)) * 2 - 1;
+    kayma = Math.max(0, r.top - UST);
+    // Uçuş bitip sayfa akmaya devam ederse sahnedeki figür, sayfadakiyle birlikte kayar
+    figKayma = hedefP === 1 && figHedef ? Math.min(0, figur.getBoundingClientRect().top - figHedef.y) : 0;
   }
+  /* Sahnenin ölçüleri sayfadan alınır: açılış sabitken el ve amblem, uçuş bittiğinde figür nerede duruyorsa orada */
+  var figHedef = null;
+  function kutu(o, dy) { var k = o.getBoundingClientRect(); return { x: k.left, y: k.top + dy, w: k.width, h: k.height }; }
+  function olcu() {
+    if (!sahne) return;
+    var heroUst = d.getElementById('hero').getBoundingClientRect().top, r = pin.getBoundingClientRect();
+    var sonKaydirma = scrollY + r.top + r.height - innerHeight, ustSinir = parseFloat(getComputedStyle(figur.parentNode).top) || 0;
+    var fk = figur.getBoundingClientRect(), izgara = figur.closest('.arka-grid').getBoundingClientRect();
+    figHedef = { x: fk.left, y: Math.max(izgara.top + scrollY - sonKaydirma, ustSinir), w: fk.width, h: fk.height };
+    sahne.olc({ W: d.documentElement.clientWidth, H: innerHeight, el: kutu(kareEl, UST - heroUst), amb: kutu(d.getElementById('amb-yer'), UST - heroUst), fig: figHedef });
+  }
+  var indi = null;
   function ciz() {
-    var kapali = p > 0.82;
-    kareEl.style.transform = p ? 'scale(' + Math.exp(p * 3.7).toFixed(4) + ')' : '';
-    kareEl.style.visibility = kapali ? 'hidden' : '';
-    h.style.opacity = sinir(1 - p * 3.2);
-    h.style.transform = p ? 'translate3d(' + (-p * 60).toFixed(2) + 'px,0,0)' : '';
-    perde.style.opacity = sinir((p - 0.5) / 0.3);
-    if (devralindi) amblem.oynat(!kapali);
+    var yeni = p > 0.9996;
+    if (yeni !== indi) { indi = yeni; kok.classList.toggle('indi', yeni); if (yeni) figur.classList.add('acik'); }
+    kok.classList.toggle('varis', p > 0.9);
+    if (sahneHazir && !devralindi && p > 0.002) devral(true);
+    if (devralindi) {
+      // Yazı da aynı uzaydadır: kamera yaklaştıkça büyüyüp yanımızdan geçer
+      var D = sahne.D() * 0.86, c = sahne.YOL() * sahne.ilerleme(p), o = c < D * 0.7 ? D / (D - c) : 9;
+      h.style.transformOrigin = merkez[0] + 'px ' + merkez[1] + 'px';
+      h.style.transform = p ? 'scale(' + o.toFixed(4) + ')' : '';
+      h.style.opacity = sinir(1 - (o - 1.12) / 0.75);
+      h.style.visibility = o > 2.2 ? 'hidden' : '';
+      tuval.style.transform = 'translate3d(0,' + (kayma + figKayma).toFixed(1) + 'px,0)';
+      sahne.ilerle(p); sahne.oynat(!indi);
+    } else {
+      h.style.opacity = sinir(1 - p * 3); kareEl.style.opacity = sinir(1 - p * 2.2);
+      kareEl.style.transform = p ? 'scale(' + (1 + p * 0.25).toFixed(4) + ')' : '';
+    }
     tel.style.transform = 'perspective(1400px) rotateY(' + (-t * 22).toFixed(2) + 'deg) rotateX(' + (t * 4).toFixed(2) + 'deg)';
   }
   function dongu(simdi) {
-    var dt = once ? Math.min(0.05, (simdi - once) / 1000) : 0.016, k = 1 - Math.exp(-dt * 11);
+    var dt = once ? Math.min(0.05, (simdi - once) / 1000) : 0.016, k = 1 - Math.exp(-dt * 8), k2 = 1 - Math.exp(-dt * 11);
     once = simdi;
     var bitti = Math.abs(hedefP - p) < 0.0004 && Math.abs(hedefT - t) < 0.0004;
-    if (bitti) { p = hedefP; t = hedefT; } else { p += (hedefP - p) * k; t += (hedefT - t) * k; }
+    if (bitti) { p = hedefP; t = hedefT; } else { p += (hedefP - p) * k; t += (hedefT - t) * k2; }
     ciz();
     if (bitti) { istek = 0; once = 0; } else istek = requestAnimationFrame(dongu);
   }
   function uyan() { oku(); if (!istek) istek = requestAnimationFrame(dongu); }
   window.addEventListener('scroll', uyan, { passive: true });
-  window.addEventListener('resize', uyan);
+  function yazidanOlc() { var a = h.style.transform; h.style.transform = ''; var k = h.getBoundingClientRect(), u = d.getElementById('hero').getBoundingClientRect().top; merkez = [document.documentElement.clientWidth / 2 - k.left, innerHeight / 2 - (k.top - u + UST)]; h.style.transform = a; }
+  var olcSaat;
+  window.addEventListener('resize', function () { clearTimeout(olcSaat); olcSaat = setTimeout(function () { yazidanOlc(); olcu(); uyan(); }, 80); });
+  yazidanOlc(); d.fonts && d.fonts.ready.then(yazidanOlc);
   oku(); p = hedefP; t = hedefT; ciz();
 
   goster(0);
@@ -144,16 +187,17 @@
   }
   setTimeout(adim, 500);
 
-  /* Video bitince: aynı karede kodla çizilen amblem devralır, süzülür; el hafifçe salınır */
-  var kare = d.getElementById('kare'), bos = d.getElementById('el-bos'), videoBitti = false, devralindi = false;
-  function devral() {
-    if (devralindi || !amblemHazir || !videoBitti) return;
+  /* Video bitince ya da ziyaretçi kaydırmaya başlayınca görüntüyü aynı karede 3B sahne devralır */
+  var videoBitti = false, devralindi = false;
+  function devral(hemen) {
+    if (devralindi || !sahneHazir || !(videoBitti || hemen || p > 0.002)) return;
     devralindi = true;
-    amblem.oynat(p <= 0.82);
-    bos.hidden = false;
-    requestAnimationFrame(function () { requestAnimationFrame(function () { kare.classList.add('canli'); setTimeout(function () { video.style.visibility = 'hidden'; }, 500); }); });
+    kareEl.style.transform = ''; olcu(); ciz();
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      kok.classList.add('ucus'); setTimeout(function () { video.pause(); kareEl.style.visibility = 'hidden'; }, 420);
+    }); });
   }
   video.addEventListener('ended', function () { videoBitti = true; devral(); });
   var oynat = video.play();
-  if (oynat && oynat.catch) oynat.catch(elYedek);
+  if (oynat && oynat.catch) oynat.catch(function () { elYedek(); videoBitti = true; devral(); });
 })();

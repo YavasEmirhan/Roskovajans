@@ -59,5 +59,5 @@
   if (ayar.instagram) hesap('Instagram', 'https://www.instagram.com/' + encodeURIComponent(ayar.instagram));
   if (ayar.tiktok) hesap('TikTok', 'https://www.tiktok.com/@' + encodeURIComponent(ayar.tiktok));
   d.getElementById('sosyal-eksik').textContent = [['WhatsApp', numara], ['Instagram', ayar.instagram], ['TikTok', ayar.tiktok]]
-    .filter(function (x) { return !x[1]; }).map(function (x) { return '[Eksik: ' + x[0] + ']'; }).join(' ');
+    .filter(function (x) { return !x[1]; }).map(function (x) { return '[Eksik: ' + x[0] + ']'; }).join('\n');
 })();

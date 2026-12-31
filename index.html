@@ -17,7 +17,7 @@
 <link rel="preload" href="assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/ayar.js"></script>
-<script>document.documentElement.classList.add('js','nesneli')</script>
+<script>document.documentElement.classList.add('js','nesneli');matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('sahneli')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Roskov Media Ajans","description":"TikTok LIVE yayıncı ajansı","logo":"assets/img/roskov-logo.png"}
 </script>
@@ -38,6 +38,7 @@
   </div>
 </header>
 
+<canvas id="sahne" aria-hidden="true"></canvas>
 <main id="icerik">
   <div class="pin" id="pin">
   <div class="hero" id="hero">
@@ -46,16 +47,14 @@
     </div>
     <div class="stage" aria-hidden="true">
       <div class="frame" id="kare">
-        <picture><source srcset="assets/img/hero-el-720.webp" media="(max-width: 700px)"><img id="el-bos" src="assets/img/hero-el.webp" alt="" width="1920" height="1088" hidden></picture>
         <video id="el" muted playsinline preload="auto" width="1920" height="1088">
           <source src="assets/video/hero-720.mp4" type="video/mp4" media="(max-width: 700px)">
           <source src="assets/video/hero-1080.mp4" type="video/mp4">
         </video>
         <picture><source srcset="assets/img/hero-son-720.webp" media="(max-width: 700px)"><img id="el-yedek" src="assets/img/hero-son.webp" alt="" width="1920" height="1088" hidden></picture>
-        <div class="amb"><canvas id="amb"></canvas></div>
+        <div class="amb" id="amb-yer"></div>
       </div>
     </div>
-    <div class="perde" id="perde"></div>
   </div>
   </div>
 
@@ -168,25 +167,39 @@
 </main>
 
 <footer class="foot" id="iletisim">
-  <div class="son">
-    <div class="wrap">
-      <h2 class="krom"><span>Sıra</span> <span>sende.</span></h2>
-    </div>
-    <div class="avuc">
-      <picture><source srcset="assets/img/hero-el-720.webp" media="(max-width: 700px)"><img src="assets/img/hero-el.webp" alt="" width="1920" height="1088" loading="lazy"></picture>
-      <a class="btn btn-main" href="#basvuru">Hemen başvur</a>
+  <div class="wrap">
+    <a class="cagri" id="cagri" href="#basvuru">
+      <span class="cagri-on">Sıra sende.</span>
+      <span class="cagri-yazi">Hemen başvur</span>
+      <canvas class="nesne" width="264" height="264" aria-hidden="true"></canvas>
+    </a>
+    <div class="alt">
+      <div class="alt-marka">
+        <picture><source srcset="assets/img/roskov-logo-sm.webp" type="image/webp"><img src="assets/img/roskov-logo-sm.png" alt="Roskov Media Ajans" width="148" height="68" loading="lazy"></picture>
+        <p>TikTok LIVE yayıncılarının ajansı. Yayın senin işin, gerisi bizim.</p>
+      </div>
+      <nav aria-label="Alt menü">
+        <h2>Site</h2>
+        <a href="#nasil">Nasıl katılırım?</a>
+        <a href="#panel">Yayıncı paneli</a>
+        <a href="#sorular">Sık sorulanlar</a>
+      </nav>
+      <nav aria-label="Giriş" data-demo>
+        <h2>Giriş</h2>
+        <a href="yayinci.html">Yayıncı girişi</a>
+        <a href="admin.html">Ajans girişi</a>
+      </nav>
+      <div>
+        <h2>Bize ulaş</h2>
+        <span id="sosyal"></span><span class="eksik" id="sosyal-eksik"></span>
+      </div>
     </div>
   </div>
-  <div class="wrap alt">
-    <nav aria-label="Alt menü">
-      <a href="#nasil">Nasıl katılırım?</a>
-      <a href="#sorular">Sık sorulanlar</a>
-      <a data-demo href="yayinci.html">Yayıncı girişi</a>
-      <a data-demo href="admin.html">Ajans girişi</a>
-      <a href="kvkk.html">KVKK</a>
-    </nav>
-    <div class="sosyal"><span id="sosyal"></span><span class="eksik" id="sosyal-eksik"></span></div>
-    <p class="steel">© 2026 Roskov Media Ajans. TikTok, ByteDance Ltd.'nin tescilli markasıdır; bu site TikTok ile bağlantılı değildir.</p>
+  <p class="isim" id="isim" aria-hidden="true">roskov</p>
+  <div class="wrap yasal-satir">
+    <p>© 2026 Roskov Media Ajans</p>
+    <p>TikTok, ByteDance Ltd.'nin tescilli markasıdır; bu site TikTok ile bağlantılı değildir.</p>
+    <a href="kvkk.html">KVKK aydınlatma metni</a>
   </div>
 </footer>
 
